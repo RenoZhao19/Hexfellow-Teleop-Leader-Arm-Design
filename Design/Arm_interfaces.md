@@ -1,53 +1,63 @@
 # Assemble the arms and grips
 
-The J2 and J4 pitch joints use XM430 motors with a driven horn on one face and an idler on the other. A split printed fork supports both faces. J3, J5, J6, J7 and the trigger use XL330-M288-T motors with stock plastic horns. Both sides use identical drums, saddles and L2–L6 links. The palms and triggers are handed. Use the matching side STEP for the motor orientation, cable outlets and neutral horn clocking. [Left arm](../Assemblies/Left_leader.step) · [Right arm](../Assemblies/Right_leader.step) · [Buying guide and head dimensions](Hardware_buying_guide.md)
+Each arm uses XM430-W210-T at J1/J2, **XC330-T288-T at J4**, and XL330-M288-T at J3/J5/J6/J7/J8. J2 and J4 both use a driven horn and a rear idler, but their motor sizes and fasteners are different. The new L3 cradle holds both sides of the **fixed J4 case**; the L4 fork and service cheek rotate with its horn and idler. Use the matching side STEP for motor orientation, cable outlets and neutral horn clocking. [Left arm](../Assemblies/Left_leader.step) · [Right arm](../Assemblies/Right_leader.step) · [Buying guide](Hardware_buying_guide.md)
 
-## Install one side from the shoulder outward
+This revision replaces only L3, the two L4 pieces and the preferred reinforced L5. The other standalone parts retain their existing interfaces. Dimensions below are nominal CAD measurements; qualify screw threads and the actual printed fit before duplicating both arms.
 
-Support the arm and disconnect motor power. Begin with the J1 faceplate, J2 motor and saddle installed. The four J2 case screws are accessible while the saddle is detached. If the J2 case is loose or missing, complete that subassembly first. [External shoulder sequence](Shoulder_assembly.md)
+## Screw locations per arm
 
-![Exploded pitch fork with XM430, driven horn, idler and detachable service cheek](../Images/Pitch_fork_assembly.png)
-
-| Joint | Where to attach the case | Where to attach the moving part | Per joint, per side |
+| Joint | Fixed case attachment | Moving attachment | Screws per arm |
 |---|---|---|---|
-| J1 · external shoulder drum | Fixed drum on F01 | Round faceplate to HN12-N101, keyed J2 saddle onto faceplate | 4 M4 × 14 to torso, 4 M2.5 × 7 socket caps to case, 4 M2 × 6 socket caps to horn, 3 M3 × 10 into captive M3 nuts. |
-| J2 · shoulder pitch | J2 XM430 to loose saddle, before attaching saddle to plate | L2 upper fork and L2 service cheek to horn/idler | 4 M2.5 × 7 pan heads to case, 4 low-head M2 × 6 per horn/idler face, 2 M3 × 16 fork lap bolts. |
-| J3 · upper-arm roll | XL330 rear case to L2 | L3 upper bone to stock horn | 4 plastic taps 2 × 10 at case, 4 plastic taps 2 × 7 at horn. |
-| J4 · elbow pitch | XM430 to L3 upper bone | L4 elbow fork and L4 service cheek to horn/idler | Same screw groups and quantities as J2. |
-| J5 · forearm roll | XL330 rear case to L4 | L5 curved forearm bone to horn | 4 plastic taps 2 × 10 at case, 4 plastic taps 2 × 7 at horn. Follow the handed assembly view for the dogleg orientation. |
-| J6 · wrist pitch | XL330 rear case to L5 | L6 wrist saddle to horn | 4 plastic taps 2 × 10 at case, 4 plastic taps 2 × 7 at horn. |
-| J7 · wrist roll | XL330 rear case to L6 | Matching palm's circular register to horn | 4 plastic taps 2 × 10 at case, 4 plastic taps 2 × 6 through palm. |
-| J8 · trigger | XL330 rear case to handed palm | Matching trigger to horn, indexed at its released stop | 4 plastic taps 2 × 10 at case, 4 plastic taps 2 × 6 through lever. |
+| J1 · external shoulder | XM430 to fixed drum; drum to torso | Faceplate to HN12-N101; saddle to faceplate | 4 M4 × 14 to torso; 4 M2.5 × 7 socket caps to case; 4 M2 × 6 socket caps to horn; 3 M3 × 10 and captive M3 nuts. |
+| J2 · shoulder pitch | XM430 to loose saddle | L2 fork and L2 service cheek to horn/idler | 4 M2.5 × 7 pan heads; 4 low-head M2 × 6 per rotating face; 2 M3 × 16 lap bolts. |
+| J3 · upper-arm roll | XL330 rear case to L2 | New L3 foot to stock horn | 4 plastic taps 2 × 10 at case; **4 factory 2 × 8 TAP** at horn. |
+| J4 · elbow pitch | XC330 case to both sides of L3 cradle | L4 fork and service cheek to X330 horn/idler | **4 plastic taps 2 × 10 and 4 case shims, 0.3 mm thick**; **4 factory 2 × 6 TAP per rotating face**; 2 M3 × 16 lap bolts. |
+| J5 · forearm roll | XL330 rear case to L4 | Preferred reinforced L5 to horn | 4 plastic taps 2 × 10 at case; **4 factory 2 × 6 TAP** at horn. |
+| J6 · wrist pitch | XL330 rear case to L5 | Unchanged L6 saddle to horn | 4 plastic taps 2 × 10 at case; 4 plastic taps 2 × 7 at horn. |
+| J7 · wrist roll | XL330 rear case to L6 | Handed palm to horn | 4 plastic taps 2 × 10 at case; 4 factory 2 × 6 TAP at horn. |
+| J8 · trigger | XL330 rear case to handed palm | Handed lever to horn | 4 plastic taps 2 × 10 at case; 4 factory 2 × 6 TAP at horn. |
 
-## Small servo fit on the upper fork
+The exact factory-compatible **2 × 10 TAP source is unresolved**, as is a qualified sample for the unchanged 2 × 7 callout. The lengths above satisfy the nominal stacks; they are not approval to substitute ordinary M2 machine screws. Factory 2 × 6 and 2 × 8 TAP screws are listed in the XL330 kits. Retain each horn's factory center screw separately from the four perimeter screws. [Head dimensions, quantities and sourcing status](Hardware_buying_guide.md)
 
-The main J2 fork has two motor interfaces. At the round end, its cheeks seat on the J2 XM430's horn and idler. At the flat end, the **back of the small J3 XL330-M288-T** sits on a rectangular pad. The production pad is **3.00 mm thick** at the screw seats, down from 4.20 mm. Its footprint is 24 × 37.5 mm. Its four holes form a 16 × 30 mm rectangle. Material comes off the screw-head side so the case sits at the same position. For this fit change, reprint the main fork. The separate J2 service cheek fits the same XM430. [Upper-fork STL](../Parts/Printable_STL/L2_Upper_fork.stl) · [Upper-fork STEP](../Parts/Printable_STEP/L2_Upper_fork.step)
+## Assemble the unchanged J2 shoulder pitch fork
 
-1. Place the unpowered motor against the pad with the driven horn facing the next link. Leave the driven horn installed. The optional Ø16 mm rear idler stands 3 mm proud of the case and catches on the pad's Ø9.3 mm center opening. Omit the rear idler so the bare rear case seats flush by hand.
-2. Seat one **2 × 10 mm plastic tapping screw** in the loose print. Measure from the case-contact face to its tip. A 10 mm screw through 3.00 mm of print projects **7.00 mm**. The 4.50 mm clearance entrance in the motor leaves **2.50 mm nominal tip reach** into the narrow pilot. Check the actual pilot depth and the supplied screw profile before fastening it.
-3. Fit four matching screws by hand with the motor supported. A supplied 2 × 8 mm frame screw reaches only 0.50 mm into the pilot. The old 2 × 12 mm screw would reach 4.50 mm into the pilot and could bottom in the case. If the case rocks, identify the interference before tightening.
+Support the arm and disconnect motor power. Start with the J1 faceplate, J2 motor and saddle. Install the J2 case screws while the saddle is detached. [External shoulder sequence](Shoulder_assembly.md)
 
-The same 3.00 mm rear-case pad applies at J5 on the L4 elbow fork, J6 on the L5 forearm bone and J7 on the L6 wrist saddle. The J8 pocket in the palm already has a 3.00 mm rear mounting wall. The **4.35 mm** round cheeks at the XM430s and the **4.20 mm** J3/J5/J6 driven-horn seats have their own fasteners. [Measured STEP pad thicknesses](../Checks/Export_readback.txt) · [Full hardware list](Hardware_buying_guide.md)
+![J2 XM430 pitch fork with driven horn, idler and service cheek; this illustration does not show the smaller J4 elbow](../Images/Pitch_fork_assembly.png)
 
-## Close each XM430 pitch fork
+1. Fasten the J2 case to the loose saddle with four M2.5 × 7 pan heads on the 24 × 12 mm pattern. The 4.3 mm land leaves 2.7 mm inside the case against a 3.0 mm maximum.
+2. Fit the HN12-N101 horn, OEM center screw and thrust washer, then the HN12-I101 rear idler, bearing and DC12 cap. Follow the factory indexing procedure. [ROBOTIS X430 assembly](https://emanual.robotis.com/docs/en/dxl/x/xm430-w210/#how-to-assemble)
+3. Separate the L2 service cheek, seat both halves and start four low-head M2 × 6 on **each** Ø16 pitch circle. The 4.35 mm cheeks leave 1.65 mm nominal engagement in the 2.0 mm maximum taps.
+4. Join the lap with two M3 × 16 button heads, head toward the motor and low locking nut outward. Use a Ø3.2 × Ø7 × 0.5 washer under both head and nut. Tighten evenly and check nut engagement and free movement with the arm supported.
 
-1. Seat the fixed case against its printed pad and reach the four case screws with the joint still accessible. At J2 these install from the back of the loose saddle. At J4 install the case on L3 before adding the L4 fork. The four holes are on a 24 × 12 mm rectangle. A 7 mm screw through the 4.3 mm land leaves 2.7 mm inside the motor against a 3.0 mm maximum.
-2. Fit the HN12-N101 drive horn with its OEM center screw and thrust washer. Fit the HN12-I101 idler, plastic bearing and DC12 cap on the other side. Follow the indexing marks and the factory procedure. [ROBOTIS horn and idler instructions](https://emanual.robotis.com/docs/en/dxl/x/xm430-w210/#how-to-assemble)
-3. Separate the loose service cheek from the fork, seat the main half on its face and bring up the matching cheek. Start four **M2 × 0.4 × 6 low heads per face** on the Ø16 pitch circle. Each passes a 4.35 mm cheek, reaching 1.65 mm into a 2.0 mm maximum tap. Keep both fork faces parallel as the screws start.
-4. Close the lap with **two M3 × 0.5 × 16 button-head bolts**. Put the head toward the case and the low locking nut outward. Use one Ø3.2 × Ø7 × 0.5 washer at **each** end. Bring the two cheeks down evenly. Check the screw tips extend through the locking element and clear the case when the joint moves. Seat the eight horn screws evenly and turn the fork by hand with its weight supported.
+## Install J3 and the new L3 cradle
 
-## Attach the XL330s and hands
+The rear pad on L2 remains **3.00 mm** thick, with four holes on a 16 × 30 mm rectangle. Omit the optional X330 rear idler at J3 so its bare case sits flush. Four 2 × 10 plastic taps project 7.0 mm through the pad; after the rear case's 4.5 mm clearance entrance, nominal pilot reach is 2.5 mm. A 2 × 8 reaches only 0.5 mm into that pilot; a 2 × 12 can bottom out.
 
-1. Fit each rear case to its printed land first. Each uses four screws on the rear case pattern, 16 × 30 mm center-to-center. Check screw projection through the actual print and measure the available pilot depth. The first 4.5 mm of the rear case opening is larger than the deeper pilot. Inspect head seating, plug access and the cable exit before adding the next link.
-2. Align and retain the stock plastic horn with its factory center screw. Then mount the next link using four taps on the Ø12 pitch circle. Start each by hand and use the compatible tapping profile verified against a supplied screw. At J3, J5 and J6 the 2 × 7 through a 4.2 mm print projects 2.8 mm into a 3.0 mm maximum horn. A blunt machine screw and a pointed plastic tap of the same nominal diameter have different receiving interfaces. [Motor drawing](https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/#drawings) · [Tapping screw selection](Hardware_buying_guide.md)
-3. Fit the palm at J7 with four 2 × 6 taps. Fit J8 into the palm with four 2 × 10 rear screws and the lever with four 2 × 6. Verify the lever reaches both molded stops with the weight supported and torque disabled. The CAD travel is 0° to 30°. Check physical travel and each hand's encoder sign before mapping trigger travel to the follower gripper. [Grip hardware and stops](FACTR_grip.md)
+Attach L3 to J3 **before inserting the J4 motor into its cradle**. The new L3 horn foot is **5.5 mm**, so four factory 2 × 8 TAP screws give 2.5 mm nominal reach into the horn's 3.0 mm maximum. The previous 2 × 7 callout is no longer used here. A compact right-angle driver is needed: a 4 mm nose and side approach were checked in the nominal CAD. Verify your actual bit and tool fit; a long straight shaft alone does not solve this access.
 
-![Exploded grip showing the palm, trigger motor and lever screw groups](../Images/Grip_assembly.png)
+## Install the XC330 elbow and close L4
 
-## Fit the harness and check travel
+1. Inventory an **XC330-T288-T**, its stock driven horn/retainer, and an **X330 rear idler with its cap and retaining screw**. The rear idler is not included with the servo. One FPX330-H101 4pcs Set covers both elbows and leaves spares; the X430 HN12-I101 is incompatible. [ROBOTIS X330 idler kit](https://robotis.us/products/fpx330-h101-4pcs-set) · [XC330 assembly](https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/#how-to-assemble)
+2. With both L4 pieces removed, slide the motor into the open side of L3. Place one **Ø2.2 × Ø5 × 0.3 mm shim between the case and cradle at each of the four case screws**. Do not put them under the heads. Fit the four thread-compatible 2 × 10 plastic taps. Most seats are 3.0 mm; the rear upper head seat has a 0.5 mm recess. With the shims, nominal case insertion is 6.7 mm at three seats and 7.2 mm at the recessed seat. Check the real pilot and tip clearance before tightening. The screw heads and a 6 mm straight driver-shaft envelope clear with L4 absent.
+3. Connect the J4 leads before closing the fork. Fit the factory driven horn and rear idler hardware, then fit the main L4 fork and detachable L4 service cheek. Start **four factory 2 × 6 TAP per face** on the Ø12 pitch circle. Each 3.5 mm cheek leaves 2.5 mm nominal reach into the horn/idler's 3.0 mm maximum.
+4. Close the flat lap with two M3 × 16 button-head bolts, four 0.5 mm M3 washers and two low locking nuts, using the same head/nut orientation as J2. The combined printed lap is 9.0 mm. With two washers and a 4 mm nut, a 16 mm bolt leaves about 2 mm beyond the nut. Keep both rotating faces parallel and confirm the fork turns without pinching the case.
+5. Install the J5 XL330 rear case on L4's 3.0 mm pad before adding L5. One hidden J5 case screw has **no straight axial screwdriver route** in the selected groove-free L4. Use a low-profile right-angle tool; an approximately 8 mm nose envelope was checked. Confirm access with your screw and tool before final assembly.
 
-Allow a real service loop at each rotating interface. Connect data between the eight motor IDs on each side. Keep motor supply pins isolated where the chain crosses between the XM430 supply and the regulated 5 V XL330 supply at J2–J3, J3–J4 and J4–J5. A stock three-wire TTL cable carries supply voltage as well as data. [Power domains and wiring](Hardware_buying_guide.md#power-and-ttl-wiring)
+The fixed L3 cradle must remain stationary with the motor case while L4 rotates. The nominal J4 mapping remains −60° to +125°; that is a kinematic range, not a statement that every complete-arm pose in it is collision-free.
 
-With power disconnected, support the hand and move one joint at a time. Look for connectors pulled sideways, a lead caught in the J1 seam, screw heads rubbing and interference between grippers. Repeat with wrist rotation and elbow bend. During initial powered commissioning keep the follower disabled, identify each motor, verify encoder direction and set a supported rest position. The documented two-stage approach avoids the known grip collision on a direct park-to-working interpolation. Other poses hit the frame. [Station collision results](../Checks/Collision_and_workspace.md) · [Gravity and release behavior](../Checks/Gravity_and_actuators.md)
+## Fit the reinforced L5, wrist and grips
 
-The distal-interface CAD checks sample individual joint angles, fixed attachments and idealized 12 mm connector access envelopes. The J1 direct-drive faceplate and J2 saddle have a separate set of checks. Cable bends, clips, printed tolerances and hand clearances need physical verification. [Joint interface and connector checks](../Checks/Arm_joint_interfaces.csv) · [Fork assembly clearances](../Checks/Arm_assembly_clearances.csv) · [External shoulder checks](../Checks/Shoulder_interfaces.md)
+1. Leave the J5 horn and its center retainer installed. Attach the selected two-rib L5 using **four factory 2 × 6 TAP** on its Ø12 pitch circle. The 4.2 mm foot gives **1.8 mm nominal engagement**. Use a slender driver shaft no larger than 4 mm, with at least 40 mm exposed length before a handle up to 25 mm diameter. Fit this subassembly while the elbow is open and accessible. The nominal tool check does not establish printed pull-out strength.
+2. Mount J6's bare rear case on L5 with four thread-compatible 2 × 10 taps through the **3.0 mm screw-seat lands**. The selected reinforced L5 has thicker ribs behind and between those lands; the whole rear plate is not uniformly 3 mm. The case-contact plane remains unchanged and the conservative 20 × 34 × 23 mm case-body envelope is clear. A 4.6 mm shaft with 40 mm exposed length and a 25 mm handle cleared the checked CAD. Fit L6 to the J6 horn using its existing four 2 × 7 taps: 4.2 mm of print leaves 2.8 mm nominal horn reach. Keep the dogleg orientation shown in the matching arm STEP.
+3. Fit J7's rear case on L6 with four 2 × 10 taps, then the handed palm with four 2 × 6 TAP. Fit J8 to the palm with four 2 × 10 taps and its trigger with four 2 × 6 TAP. Verify both molded stops with the hand supported. CAD trigger travel is 0° to 30°; calibrate each hand's real endpoints and encoder sign before mapping to GP80 opening. [Grip assembly](FACTR_grip.md)
+
+![Palm, trigger motor and lever screw groups](../Images/Grip_assembly.png)
+
+## Harness and first motion check
+
+Use a regulated 11.1 V rail for J1/J2/J4 and a separate 5.0 V rail for the XL330s. XC330-T288-T is rated 6.5–12.0 V, so the shared higher rail must stay within the XM430/XC330 overlap of 10.0–12.0 V. Isolate power pins at J2–J3, J3–J4 and J4–J5 while preserving TTL data and a shared ground. [Power and TTL wiring](Hardware_buying_guide.md#power-and-ttl-wiring)
+
+With power disconnected, support the hand and move one joint at a time. Check screw heads, connector exits, a real service loop, inter-arm clearance and the J1 seam. During powered commissioning keep the follower disabled, identify every motor and verify zeros/signs. For angle-only teleop the leader remains powered for encoder reads with torque disabled; it does not need to hold its pose or generate reflected force. Confirm startup and goal-update settings do not turn torque on unexpectedly.
+
+The former whole-station motion and gravity checks used different L3/L4/L5 solids. Use only results identified as applying to the current revision; full validation and physical testing must not be inferred from the old reports. Cable bending, printed tolerances, screw retention and hand clearance require an actual supported assembly. [Station check status](../Checks/Collision_and_workspace.md) · [Joint conventions](../Checks/Hexfellow_geometry.md)

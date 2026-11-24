@@ -250,4 +250,6 @@ if __name__=='__main__':
     for g,geometry in hardware_groups(sys.modules[__name__]).items():
         keep(f'F{g}_Exterior_fasteners',g,'purchase',cq.Compound.makeCompound(geometry),
              {'vendor':'Standard purchased hardware, exposed heads and fork lap bolts', 'mass_g': [1.6,7.0,2.6,7.0,2.1,2.1][g-1]})
+    from apply_xc330_elbow import apply
+    apply(sys.modules[__name__])
     (HERE/'manifest.json').write_text(json.dumps({'parts':PARTS},indent=2))

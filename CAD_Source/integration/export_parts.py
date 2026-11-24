@@ -1,5 +1,5 @@
 """Export BOM and printable part solids in standalone coordinates, then check each STL."""
-import csv, json, re, sys
+import csv, json, re, sys, shutil
 from collections import Counter, defaultdict
 from release_paths import WORK, RELEASE as target
 sys.path.append('/usr/lib/freecad/lib')
@@ -57,7 +57,14 @@ with (target/'Design'/'CAD_parts_and_quantities.csv').open('w', newline='') as o
         b=s.BoundBox;s.translate(F.Vector(-b.Center.x,-b.Center.y,-b.ZMin))
         folder='Parts/Printable_STEP' if kind=='print' else 'Parts/Metal'
         f=target/folder/(name+'.step')
-        f.parent.mkdir(parents=True,exist_ok=True);s.exportStep(str(f))
+        f.parent.mkdir(parents=True,exist_ok=True)
+        if p.get('source_step'):
+            # Approved revision masters use arm-root coordinates; preserve exact
+            # STEP bytes. The STL uses the centered, bed-aligned copy above.
+            master=WORK.parents[1]/p['source_step']
+            shutil.copyfile(master,f)
+        else:
+            s.exportStep(str(f))
         back=Part.read(str(f));assert back.isValid() and len(back.Solids)==1 and abs(back.Volume-s.Volume)<max(.1,s.Volume*.0005)
         if kind=='print':
             stl=target/'Parts/Printable_STL'/(name+'.stl')

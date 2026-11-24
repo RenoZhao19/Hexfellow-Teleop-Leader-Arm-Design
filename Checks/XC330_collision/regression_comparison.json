@@ -1,0 +1,11 @@
+{
+  "baseline_pose_count": 395,
+  "new_pose_count": 395,
+  "baseline_mesh_positive_poses": 11,
+  "new_mesh_positive_poses": 11,
+  "poses_with_changed_pairs": [],
+  "added_mesh_pairs": [],
+  "removed_mesh_pairs": [],
+  "exact_new_pairs": [],
+  "scope": "Mesh screen, with exact BREP intersections for every newly positive pair; unchanged positives retain baseline evidence. No proof of full joint-box clearance."
+}

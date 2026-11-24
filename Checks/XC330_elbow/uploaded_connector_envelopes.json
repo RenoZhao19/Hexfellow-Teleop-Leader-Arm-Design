@@ -1,0 +1,74 @@
+{
+  "transform_origin_mm": [
+    9.75,
+    6.5,
+    286.52
+  ],
+  "native_X_maps_to": [
+    0,
+    0,
+    1
+  ],
+  "native_Y_maps_to": [
+    1,
+    0,
+    0
+  ],
+  "native_Z_maps_to": [
+    0,
+    1,
+    0
+  ],
+  "envelopes": [
+    {
+      "index": 0,
+      "path": "/workspace/scratch/338778ebb845/xc330_bimanual_review/validation/J4_Connector_Envelope_0.brep",
+      "native_box_origin_mm": [
+        10.0,
+        -14.65,
+        -16.85
+      ],
+      "native_box_size_mm": [
+        12,
+        11.3,
+        10
+      ],
+      "global_bounds_mm": {
+        "xmin": -4.9,
+        "xmax": 6.4,
+        "ymin": -10.350000000000001,
+        "ymax": -0.3500000000000014,
+        "zmin": 296.52,
+        "zmax": 308.52
+      },
+      "L3_overlap_mm3": 0,
+      "contained_in_invariant_case_envelope": true
+    },
+    {
+      "index": 1,
+      "path": "/workspace/scratch/338778ebb845/xc330_bimanual_review/validation/J4_Connector_Envelope_1.brep",
+      "native_box_origin_mm": [
+        -22.0,
+        -14.65,
+        -16.85
+      ],
+      "native_box_size_mm": [
+        12,
+        11.3,
+        10
+      ],
+      "global_bounds_mm": {
+        "xmin": -4.9,
+        "xmax": 6.4,
+        "ymin": -10.350000000000001,
+        "ymax": -0.3500000000000014,
+        "zmin": 264.52,
+        "zmax": 276.52
+      },
+      "L3_overlap_mm3": 0,
+      "contained_in_invariant_case_envelope": true
+    }
+  ],
+  "L4_all_angle_clearance_proof": "Both connector envelopes are subsets of the rotationally invariant case cylinder (R26.462238,Y[-13,10]); uploaded L4 is disjoint from that entire cylinder at all J4 angles.",
+  "scope": "Connector insertion nose envelopes only; no cable bend radius or free cable loop modeled."
+}

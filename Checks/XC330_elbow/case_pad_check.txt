@@ -1,0 +1,4 @@
+L2_Upper_fork.step: four 3.00 mm annular screw lands, 16 × 30 mm pattern, zero case-envelope overlap; rear reinforcement may be thicker
+L4_Elbow_fork.step: four 3.00 mm annular screw lands, 16 × 30 mm pattern, zero case-envelope overlap; rear reinforcement may be thicker
+L5_Forearm_bone.step: four 3.00 mm annular screw lands, 16 × 30 mm pattern, zero case-envelope overlap; rear reinforcement may be thicker
+L6_Wrist_saddle.step: four 3.00 mm annular screw lands, 16 × 30 mm pattern, zero case-envelope overlap; rear reinforcement may be thicker

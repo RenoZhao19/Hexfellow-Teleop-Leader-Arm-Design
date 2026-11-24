@@ -1,43 +1,19 @@
-External-drum leader — release CAD readback
+Release verification: November 24, 2026
+These checks read the repository files that will be published.
 
-Assemblies/Bimanual_leader.step contains the 3.00 mm small-servo rear mounting
-pads. SHA-256 of the published full-station STEP:
-4fca65cdd59c8be93973bbb4550dd9ab0ce9d4d6b421b8f2a02e8e30ce2d1a6d.
-The STEP reopened with 101 named occurrences and 469 solids. The frame has 11
-occurrences and each arm has 45. Both individual arm STEPs reopened with 45
-named occurrences and 223 solids each. For the full station and each arm, the
-solid count within every occurrence matched its source. The largest transformed
-centroid difference was 0.000138 mm, rounded up.
+Round-trip verified 101 named occurrences. Maximum centroid drift 0.00013734062442741335 mm. Bytes 38652211
+Round-trip verified 45 named occurrences. Maximum centroid drift 0.00013734062442741335 mm. Bytes 31840100
+Round-trip verified 45 named occurrences. Maximum centroid drift 0.00011415306517348139 mm. Bytes 31864132
 
-Grip_released.step and Grip_squeezed.step use a common left-grip frame with the
-J8 axis through the origin. Each reopened with seven named occurrences. Compared
-with the released hand geometry rotated to 0 and 30 degrees respectively, the
-largest occurrence centroid difference was 0.000138 mm, rounded up.
+PASS: 101 instances; exact approved STEP surfaces; 14 shaft lines; 26 unchanged component files.
 
-Poseable_leader.FCStd reopened with all 101 component placements intact. Moving
-each of the 16 joint-angle properties individually by 6 degrees moved downstream
-geometry. The opposite arm, frame and components upstream of that joint stayed
-within 0.00001 mm of their starting positions. Restoring each angle returned all
-101 sampled component vertices to within 0.00001 mm of their nominal positions.
+L2_Upper_fork.step: four 3.00 mm annular screw lands, 16 × 30 mm pattern, zero case-envelope overlap; rear reinforcement may be thicker
+L4_Elbow_fork.step: four 3.00 mm annular screw lands, 16 × 30 mm pattern, zero case-envelope overlap; rear reinforcement may be thicker
+L5_Forearm_bone.step: four 3.00 mm annular screw lands, 16 × 30 mm pattern, zero case-envelope overlap; rear reinforcement may be thicker
+L6_Wrist_saddle.step: four 3.00 mm annular screw lands, 16 × 30 mm pattern, zero case-envelope overlap; rear reinforcement may be thicker
 
-All 16 printable STEP files and both stock STEP files reopened as single valid
-solids. Their volumes matched the assembled source solids to within 0.000083%
-using OCCT adaptive volume integration. All 16 STLs reopened as single closed
-manifold meshes. The largest mesh volume difference from its corresponding STEP
-was 0.311%, rounded up, on L5_Forearm_bone.
-
-The four rear-case screw bores in each of L2_Upper_fork, L4_Elbow_fork,
-L5_Forearm_bone and L6_Wrist_saddle measure 3.000 mm through the pad in both
-the source solids and the standalone released STEPs. All 16 bores retain the
-16 × 30 mm rectangular pattern. Four measurements per pad taken on the flat
-strip outside the screw head pockets also read 3.000 mm in the STEP and STL
-exports. The bare-case model
-seats against each revised part with zero solid overlap. Check screw engagement
-and stiffness on the actual print and XL330-M288-T.
-
-For one bimanual build the parts inventory calls for 26 printed pieces and five
-metal stock pieces. Four identical 36 mm mast sleeves use the same stock file.
-The remaining 70 CAD occurrences include the 16 actuators and grouped hardware.
-Use Design/Hardware_buying_guide.md for physical fastener and accessory counts.
-The XM430 model represents the output center envelope as part of its driven horn.
-The factory center screw and thrust washer have no separate CAD occurrences.
+L3_Upper_bone: valid solid; closed single-component STL; volume error 0.274771%
+L4_Elbow_fork: valid solid; closed single-component STL; volume error 0.195391%
+L4_Elbow_service_cheek: valid solid; closed single-component STL; volume error 0.105560%
+L5_Forearm_bone: valid solid; closed single-component STL; volume error 0.256147%
+Poseable file: 101 matching placements; maximum point error 2.7408904e-13 mm; all 16 joint/trigger nodes moved; J4 cases remained fixed.

@@ -1,0 +1,79 @@
+{
+  "baseline_pose_count": 1024,
+  "new_pose_count": 1024,
+  "baseline_mesh_positive_poses": 21,
+  "new_mesh_positive_poses": 21,
+  "poses_with_changed_pairs": [
+    "independent_near_305",
+    "independent_full_7",
+    "independent_full_71",
+    "independent_full_239"
+  ],
+  "added_mesh_pairs": [
+    [
+      "independent_near_305",
+      "bilateral, left.Left_J7_grip_screws, right.L5_Forearm_bone"
+    ],
+    [
+      "independent_full_7",
+      "frame, frame.F03_Square_mast_40x40x2_L453, left.L4_Elbow_service_cheek"
+    ],
+    [
+      "independent_full_71",
+      "frame, frame.F05_M6x65_post_pin_3, right.L4_Elbow_service_cheek"
+    ],
+    [
+      "independent_full_71",
+      "frame, frame.F05_M6x65_post_pin_3, right.F4_Exterior_fasteners"
+    ]
+  ],
+  "removed_mesh_pairs": [
+    [
+      "independent_full_71",
+      "frame, frame.F05_M6x65_post_pin_3, right.L4_Elbow_fork"
+    ],
+    [
+      "independent_full_239",
+      "bilateral, left.F4_Exterior_fasteners, right.Right_FACTR_trigger"
+    ],
+    [
+      "independent_full_239",
+      "bilateral, left.L4_Elbow_service_cheek, right.Right_FACTR_trigger"
+    ]
+  ],
+  "exact_new_pairs": [
+    {
+      "pose": "independent_near_305",
+      "class": "bilateral",
+      "first": "left.Left_J7_grip_screws",
+      "second": "right.L5_Forearm_bone",
+      "baseline_overlap_mm3": 0.0,
+      "new_overlap_mm3": 6.526926593198108
+    },
+    {
+      "pose": "independent_full_7",
+      "class": "frame",
+      "first": "frame.F03_Square_mast_40x40x2_L453",
+      "second": "left.L4_Elbow_service_cheek",
+      "baseline_overlap_mm3": 0.0,
+      "new_overlap_mm3": 172.75562066103058
+    },
+    {
+      "pose": "independent_full_71",
+      "class": "frame",
+      "first": "frame.F05_M6x65_post_pin_3",
+      "second": "right.F4_Exterior_fasteners",
+      "baseline_overlap_mm3": 0.0,
+      "new_overlap_mm3": 6.775818904191621
+    },
+    {
+      "pose": "independent_full_71",
+      "class": "frame",
+      "first": "frame.F05_M6x65_post_pin_3",
+      "second": "right.L4_Elbow_service_cheek",
+      "baseline_overlap_mm3": 0.0,
+      "new_overlap_mm3": 12.031778252953186
+    }
+  ],
+  "scope": "Mesh screen, with exact BREP intersections for every newly positive pair; unchanged positives retain baseline evidence. No proof of full joint-box clearance."
+}

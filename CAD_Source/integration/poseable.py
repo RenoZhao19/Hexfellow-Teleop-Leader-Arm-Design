@@ -45,7 +45,9 @@ for idx,p in enumerate(scene['parts']):
     else:
         par=parents[side,g]
         if g:s.translate(-V(*scene['arms'][side]['points'][g-1]))
-    obj=doc.addObject('Part::Feature',f'Body{idx:03d}');obj.Label=p['local_name']
+    # Unique occurrence labels prevent FreeCAD's duplicate-name handling from
+    # changing numeric hardware suffixes (for example M4x14 into M4x15).
+    obj=doc.addObject('Part::Feature',f'Body{idx:03d}');obj.Label=p['name']
     par.addObject(obj);obj.Shape=s
     expect[obj.Name]=apply(p['matrix'],list(homept))
 doc.recompute()

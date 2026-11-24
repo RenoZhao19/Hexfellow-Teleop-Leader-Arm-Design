@@ -1,0 +1,3 @@
+PASS: rejected extra material behind screw land with L5_Forearm_bone.step: under-head annular screw land is not exactly 3.00 mm
+PASS: rejected material entering motor case with L5_Forearm_bone.step: print encroaches 1.000000 mm³ into the case envelope
+No STEP files were written or changed.

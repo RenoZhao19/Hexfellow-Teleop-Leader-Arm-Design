@@ -1,30 +1,67 @@
-# Collision and workspace checks
+# XC330 elbow collision and workspace review
 
-The revised 3.00 mm case pads and relocated rear screw heads are included in the 101 CAD occurrences used below. The local assembly screen found zero nominal solid overlap across 72 sampled insertion positions and 3,161 rigid or adjacent arm-interface comparisons. The wrist screen includes both hands and the revised fastener heads. All 326 sampled wrist checks had zero common volume. [Assembly clearances](Arm_assembly_clearances.csv) · [Arm joint interfaces](Arm_joint_interfaces.csv) · [Wrist clearances](Grip_and_wrist_clearances.csv)
+The assembled review uses the exact approved L3 dual cradle, L4 fork, L4 service cheek and reinforced L5 STEP masters, XC330-T288-T elbow geometry and revised fastener envelopes. The original axes and 65% kinematic scale are preserved. **Sampled working-task poses are clear in nominal CAD; the full joint-limit workspace is not collision-free.** This review does not establish printed strength, torque capacity or physical fit tolerances.
 
-The working pose is [90, 100, 90, 90, 0, 0, 0]° left and [−90, 100, −90, 90, 0, 0, 0]° right. Both triggers start open in the displayed STEP. The staged path from the nominal hanging posture passed the rigid-body screen. The straight interpolation struck the two grips together at five sampled positions. Use the staged path as a starting point for an unpowered fit check. [Geometry hashes](geometry_hashes.json) · [Pose-by-pose results](pose_screen.csv)
+There are 101 occurrences. [Geometry hashes](XC330_collision/geometry_hashes.json) identify the tested BREPs. The comparison baseline is commit `fb770ca945e4ff2e4382fda366335a68adc9a375`, before these substitutions.
 
-| Test | Poses | With surface crossings | Outcome |
-|---|---:|---:|---|
-| Working and nominal hanging poses | 2 | 0 | Both clear for the screened pairs. |
-| Five two-hand tasks | 85 | 0 | 17 samples each for forward reach, lowering, widening, approaching the center and one-handed reach. |
-| Staged park to working | 34 | 0 | From hanging, first turn only J3 to +90° left and −90° right. Then move on to the working pose. 17 samples per stage. |
-| Direct park to working | 17 | 5 | Palm bodies overlap by 890.873 mm³ at step 7 of 16. |
-| Independent local joint draws | 128 | 3 | Palm/palm or trigger/palm interference. |
-| Independent full-range joint draws | 128 | 2 | Left forearm intersects the mast by 128.678 mm³ at sample 79. Left palm intersects the arch by 10.759 mm³ at sample 83. |
-| Both palms targeting the same point | 1 | 1 | Palm reference points approach within 0.006 mm and the solid palms overlap by 6,281.388 mm³. |
+## Bimanual regression
 
-Of 395 sampled configurations, 11 had surface crossings. The two independent sets use scrambled 14-dimensional Sobol draws with open triggers. Local joint half-widths are [15, 15, 25, 20, 25, 15, 20]°. Task and parking trajectories interpolate linearly in joint angle. At each task and on the first park stage, the left trigger sweeps 0° to 30° and the right 30° to 0°. The second park stage reverses the trigger sweeps. Shared endpoints appear in multiple rows. [Task coordinates](task_targets.csv) · [Exact solid-intersection examples](exact_examples.csv)
+| Test | Poses | Baseline positive poses | Revised positive poses |
+|---|---:|---:|---:|
+| Working and nominal hanging | 2 | 0 | 0 |
+| Five two-hand tasks | 85 | 0 | 0 |
+| Staged park to working | 34 | 0 | 0 |
+| Direct park to working | 17 | 5 | 5 |
+| Original near-working Sobol draws | 128 | 3 | 3 |
+| Original full-range Sobol draws | 128 | 2 | 2 |
+| Both palms targeting the same point | 1 | 1 | 1 |
+| Additional independent near-working draws | 512 | 5 | 5 |
+| Additional independent full-range draws | 512 | 16 | 16 |
 
-The broad phase includes left/right pairs, moving arm groups against the stationary frame, and same-arm pairs separated by at least two joints. FCL tests surface crossings on CAD triangles tessellated at 0.10 mm and 0.18 rad. The screen omits rigid and directly adjacent same-arm pairs. Exact OpenCascade intersections confirmed selected positive cases. Surface touching and complete enclosure can give different results in triangle and solid tests. Separate checks cover the [shoulder](Shoulder_interfaces.md), [arm interfaces](Arm_joint_interfaces.csv) and [grip](Grip_and_wrist_clearances.csv).
+No formerly clear sampled pose became positive in the combined **1,419-pose** screen. The original 395-pose collision-pair sets match. However, reinforced L5 increases the existing `full_79` forearm/mast overlap from **128.678 to 254.887 mm³**. The additional screen adds four part-pair intersections within three poses that already collided. Exact solid checks confirm both the original collisions and these additions:
 
-## Continuous clearances
+| Existing invalid stress pose | Added revised contact | Overlap, mm³ |
+|---|---|---:|
+| `independent_near_305` | Left grip screws / right reinforced L5 | 6.527 |
+| `independent_full_7` | Mast / left L4 service cheek | 172.756 |
+| `independent_full_71` | Post pin / right L4 fasteners | 6.776 |
+| `independent_full_71` | Post pin / right L4 service cheek | 12.032 |
 
-- Along the seven task and staged parking segments, interval bounds keep the arms separated horizontally and all moving hardware at least **66.48 mm** above the table. On the center-reaching segment the bounds are **44.57 mm** horizontal separation and **259.55 mm** table clearance. The palm centers start 220.05 mm apart and finish 100.01 mm apart. At the target, the grip exteriors are 69.87 mm apart for the tested trigger positions. [Segment bounds](continuous_arm_separation.csv) · [Grip surface distances](Bilateral_grip_clearance.csv)
-- With each arm joint independently within ±[2.5, 2.5, 4, 4, 5, 4, 5]° of its working angle and each trigger anywhere from 0° to 30°, the bounds give **47.15 mm** of bilateral separation and **195.62 mm** above the table for moving components. This test covers arm-to-arm and table clearance. [Per-component bounds](independent_joint_box_bounds.csv)
+[395-pose results](XC330_collision/regression_395_new.csv) · [Exact examples](XC330_collision/regression_395_exact_examples.csv) · [Baseline comparison](XC330_collision/regression_comparison.json) · [Additional 1,024 poses](XC330_collision/stress_1024_new.csv) · [Exact stress comparison](XC330_collision/stress_comparison.json) · [Original stress-collision witnesses](XC330_collision/baseline_stress_witnesses.json)
 
-The center-reaching segment also passed a continuous check of all **4,089** bilateral pairs, nonadjacent same-arm pairs, and group J2-or-higher pairs against the stationary frame. The algorithm canceled shared rotations, projected the enclosing boxes onto 13 directions and used exact OpenCascade distances for close pairs. It completed in two angular intervals with 35 exact distance checks and zero unproven pairs. This applies to the specified joint and trigger interpolation. [Path certificate](trajectory_certificate.csv)
+Working angles are `[90,100,90,90,0,0,0]°` left and `[-90,100,-90,90,0,0,0]°` right. The five tasks are forward reach, lowering, widening, approaching the center, and one-handed inward reach. Each task and park stage has 17 joint-space samples. In the sampled staged park, only J3 first turns to +90° left and −90° right, followed by movement to working angles. Those samples are clear; the complete continuous path is not certified. Direct interpolation collides; its clear endpoints do not make it a valid path.
 
-For the axis-aligned clearance bounds, each component fits inside an exact-shape enclosing box. For each corner and joint, a rotation of at most α moves the corner at most 2r sin(α/2), where r is its perpendicular distance to the current joint axis. Summing the relevant displacement bounds and allowing another 0.02 mm per component gives a lower bound on separation. The paths use 32 equal angular intervals. The independent ranges use 256 sub-boxes per arm. The machine-readable values are rounded.
+## Adjacent interfaces and assembly
 
-The measurements cover rigid nominal geometry. They cannot predict operator hand size, harness motion, fit tolerances, flex under load or arbitrary whole-arm movements. The URDF joint limits alone allow the confirmed collisions above.
+The global screen excludes directly adjacent same-arm interfaces. Separate checks cover:
+
+| Interface | Range or scope | Result |
+|---|---|---|
+| J3, new L3 against adjacent J2 components | −159.998° to +159.998° | 65 sampled angles, 12 pairs; continuous proof, 64 leaves, zero unproven pairs |
+| J4, actual fixed group 3 against moving group 4 | −60° to +125° | Complete composite check: 16 new interval pairs, 6 pairs covered by verified exact-input/invariant certificates; only 2 intended horn/idler bearing contacts excluded. Includes the downstream J5 case and actual F3/F4 hardware. |
+| J5, revised elbow against reinforced L5 and adjacent components | −159.998° to +159.998° | 65 sampled angles, 12 pairs; continuous proof, 64 leaves, zero unproven pairs |
+| J6, reinforced L5 and wrist adjacency | Entire revolution, including ±49.9997° limits | Seven expanded rotational-cylinder envelopes; zero overlap, 0.01 mm envelope margin |
+| Reinforced L5 rigid interfaces | M5 horn, M6 case and F5 hardware | Zero exact intersection |
+| M6 insertion into reinforced L5 | Straight approach from +Y, offsets 0–60 mm | Entire swept case box is clear; install wrist afterward |
+
+[J3/J5 certificates](XC330_collision/adjacent_J3_J5.json) · [J4 integrated certificate](XC330_collision/J4_integrated_certificate.json) · [J4 exact-input audit](XC330_elbow/elbow_audit_summary.json) · [J6 envelope proof](XC330_collision/J6_invariant.json) · [L5 fit and insertion](XC330_collision/L5_static_fit.json)
+
+## Method and limits
+
+FCL screens 0.10 mm / 0.18 rad CAD tessellations for bilateral pairs, nonadjacent same-arm pairs, and stationary-frame pairs against arm groups J2 and higher. Rigid, direct-adjacent and J1/frame pairs use separate interface checks. Exact OpenCascade intersections confirm selected original positives and every newly positive stress pair. Working, hanging and the center-path start also receive exact checks over every relevant overlapping bounding box. [Exact nominal results](XC330_collision/exact_nominal_intersections.csv) contain no intersections. Surface-crossing counts alone are not exact-volume counts or proof of intermediate clearance.
+
+Original Sobol seed: 851. Additional independent seed: 106330, with both triggers sampled independently from 0° to 30°. Near-working half-widths are `[15,15,25,20,25,15,20]°`; full-range draws use the supplied Hexfellow URDF limits. Separate release verification covers joint-axis locations and STEP identity.
+
+Local continuous proofs cancel shared upstream motion, use conservative displacement and enclosing-box bounds, and check exact boundary distances for close pairs. J6 cylinders enclose the entire rotating shape, so its proof does not depend on finite angular sampling. These local certificates do not certify arbitrary whole-arm combinations.
+
+## Continuous center-reaching path
+
+**The previously unfinished center-reaching check now passes** for the linear interpolation of the recorded `approach_midline_0` and `approach_midline_16` joint/trigger angles. It covers all **4,089** cross-arm, nonadjacent same-arm, and frame-versus-J2-or-higher pairs in **two certified angular intervals** (three interval evaluations), with **42** boundary-box checks and zero unproven pairs. Ten fresh exact solid-intersection checks establish a nonintersecting start; all other initial pairs have disjoint enclosing boxes. The accepted bound includes a **0.01 mm nominal numerical margin**. This is the certification margin, not the minimum physical clearance of every pair. [Center-path certificate and exact endpoint angles](XC330_collision/center_path_certificate.json)
+
+The method uses conservative OpenCascade `AddOptimal` whole-shape and face bounds, including shape tolerance and an additional 0.00001 mm enlargement. Each enclosing box is projected along 13 directions. Rotational chord-displacement bounds cover every angle between the checked endpoints; common upstream rotations cancel for same-arm pairs. Continuously separated boundaries plus the fresh nonintersecting start exclude both surface crossings and later containment. Tighter trimmed-geometry boxes avoid the previous slow spline-distance calculation. The result pins body hashes, scene grouping, kinematics, and trigger geometry.
+
+The actual integrated J4 check also passes across −60°…125°. Of 24 fixed/moving component pairs, 16 receive new interval checks, six use the matching completed exact-input or invariant certificates, and only the two intended supplier bearing contacts are excluded. The actual F3 case-head/shim solids are checked against their certified dimensions. Its four additional J3 horn heads remain more than 25 mm outside the rotating L4 radial envelope. Seven fresh exact initial intersections are zero. The right elbow has byte-identical relative solids, so the same local result applies. [Integrated J4 certificate](XC330_collision/J4_integrated_certificate.json)
+
+These results certify the specified center-reaching interpolation and local elbow range, **not arbitrary whole-arm combinations or every task path**. Other task/parking results above remain sampled screens. [Validation status](XC330_collision/validation_status.json)
+
+Unpowered physical fitting, screw-thread sourcing, cable loops, calibration, anchoring and load testing remain necessary. Required long plastic-tapping screws must match the motor's factory thread; generic metric M2 screws are not interchangeable. See the hardware and assembly guides before purchasing or powering the prototype.

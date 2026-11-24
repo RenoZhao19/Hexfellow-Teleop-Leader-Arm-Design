@@ -1,0 +1,36 @@
+{
+  "unchanged_geometry": true,
+  "reason_for_old_check_failure": "Old outward probes were 11 mm from the motor center, outside the 20 mm wide case body and inside rear reinforcement.",
+  "checked_screw_land_annulus_radii_mm": [
+    1.25,
+    1.75
+  ],
+  "screw_land_thickness_mm": 3.0,
+  "case_body_envelope_mm": [
+    20,
+    34,
+    23
+  ],
+  "case_body_overlap_mm3": {
+    "L2": 0,
+    "L4": 0,
+    "L5": 0,
+    "L6": 0
+  },
+  "L5_contact_plane_y_mm": -46.0,
+  "L5_screw_seat_y_mm": -49.0,
+  "L5_rear_reinforcement_examples": {
+    "lower_screw_row_x_offset_minus5_thickness_mm": 4.106908724655071,
+    "lower_screw_row_x_offset_plus5_thickness_mm": 3.729116316356638,
+    "middle_row_x_offset_minus9_5_thickness_mm": 9.961767878582947
+  },
+  "negative_checks": [
+    "Extra rear material within a screw-seat annulus rejected",
+    "1 mm3 intrusion into case envelope rejected"
+  ],
+  "logs": [
+    "case_pad_check.log",
+    "case_pad_negative_checks.log"
+  ],
+  "scope": "3 mm screw-seat lands, not a uniformly 3 mm whole plate. Rear ribs are thicker but do not encroach into the servo body."
+}

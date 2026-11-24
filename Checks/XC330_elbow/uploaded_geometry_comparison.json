@@ -1,0 +1,62 @@
+[
+  {
+    "name": "L3",
+    "uploaded_path": "/workspace/scratch/338778ebb845/upload/L3_Upper_bone_XC330_T288_Dual_Cradle.step",
+    "sha256": "cb93733eda5969c8bcbaae4f42b54f0cc98358e71e7d98564937bcdb060b4fa9",
+    "baseline_sha256": "cb93733eda5969c8bcbaae4f42b54f0cc98358e71e7d98564937bcdb060b4fa9",
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 22978.7737458065,
+    "baseline_volume_mm3": 22978.7737458065,
+    "bounds_mm": {
+      "xmin": -22.258909075264356,
+      "xmax": 20.4500001,
+      "ymin": -16.300000100000002,
+      "ymax": 13.3000001,
+      "zmin": 192.0,
+      "zmax": 298.52
+    },
+    "added_mm3": 0.0,
+    "removed_mm3": 0.0
+  },
+  {
+    "name": "L4_fork",
+    "uploaded_path": "/workspace/scratch/338778ebb845/upload/L4_Elbow_fork_current.step",
+    "sha256": "d72460ae40d3b65554728a1e024f8f5be1e7cd68b1467cc8143dc8304b0d26f2",
+    "baseline_sha256": "6f4ae8ac9332edf29a478ca5c27106b97dad580bc213fdf91140819cdf965435",
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 11380.722205648728,
+    "baseline_volume_mm3": 11380.468434852586,
+    "bounds_mm": {
+      "xmin": -2.3500000999999995,
+      "xmax": 22.05149649958416,
+      "ymin": -27.5000001,
+      "ymax": 27.596943519413717,
+      "zmin": 274.41999989999994,
+      "zmax": 347.0000001
+    },
+    "added_mm3": 0.0,
+    "removed_mm3": 0.0
+  },
+  {
+    "name": "L4_service",
+    "uploaded_path": "/workspace/scratch/338778ebb845/upload/L4_Elbow_service_current.step",
+    "sha256": "a32a7446a20e8ba8174ef937449fa58129da160528b895e0413930f3ed0dfde5",
+    "baseline_sha256": "e7bdeec741201e3279b9e0cceac183063b223da80e32f81ca78312719f81fdf3",
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 3212.492439953033,
+    "baseline_volume_mm3": 3212.4902065849915,
+    "bounds_mm": {
+      "xmin": -2.3500001000000013,
+      "xmax": 21.95229553138153,
+      "ymin": -27.5000001,
+      "ymax": -15.9999999,
+      "zmin": 274.41999989999994,
+      "zmax": 330.52000010000086
+    },
+    "added_mm3": 0.0,
+    "removed_mm3": 0.0
+  }
+]

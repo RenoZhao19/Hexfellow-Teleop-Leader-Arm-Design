@@ -1,0 +1,73 @@
+{
+  "certified": true,
+  "minimum_sampled_gap_mm": 2.05692193816526,
+  "minimum_sampled_angle_deg": -60.0,
+  "guaranteed_minimum_gap_mm": 0.5803295523219973,
+  "radius_bound_mm": 43.42027176331353,
+  "samples": 25,
+  "intervals": [
+    {
+      "start_deg": -60.0,
+      "end_deg": -52.5,
+      "guaranteed_gap_mm": 0.5803295523219973
+    },
+    {
+      "start_deg": -52.5,
+      "end_deg": -45.0,
+      "guaranteed_gap_mm": 3.476978296927009
+    },
+    {
+      "start_deg": -45.0,
+      "end_deg": -30.0,
+      "guaranteed_gap_mm": 5.144506277419399
+    },
+    {
+      "start_deg": -30.0,
+      "end_deg": -15.0,
+      "guaranteed_gap_mm": 6.071185641246087
+    },
+    {
+      "start_deg": -15.0,
+      "end_deg": 0.0,
+      "guaranteed_gap_mm": 5.6816512615812105
+    },
+    {
+      "start_deg": 0.0,
+      "end_deg": 15.625,
+      "guaranteed_gap_mm": 5.449542353122529
+    },
+    {
+      "start_deg": 15.625,
+      "end_deg": 31.25,
+      "guaranteed_gap_mm": 5.871760212349913
+    },
+    {
+      "start_deg": 31.25,
+      "end_deg": 62.5,
+      "guaranteed_gap_mm": 1.0704455658476135
+    },
+    {
+      "start_deg": 62.5,
+      "end_deg": 78.125,
+      "guaranteed_gap_mm": 5.732947458482008
+    },
+    {
+      "start_deg": 78.125,
+      "end_deg": 93.75,
+      "guaranteed_gap_mm": 5.410576256237259
+    },
+    {
+      "start_deg": 93.75,
+      "end_deg": 109.375,
+      "guaranteed_gap_mm": 5.512954053642601
+    },
+    {
+      "start_deg": 109.375,
+      "end_deg": 125.0,
+      "guaranteed_gap_mm": 6.033413603195304
+    }
+  ],
+  "unresolved": [],
+  "moving_hardware_envelopes": "8xhornhead\u00d84.3x1.7;2xM3lap hardware continuous\u00d87.2cylinders y\u221232..\u221212",
+  "limits": "Envelope model; actual hardware must remain within stated bounding dimensions."
+}

@@ -1,0 +1,84 @@
+{
+  "scope": "Whole-revolution invariant cylindrical bounds for directly adjacent fixed/moving parts involving a printed part; excludes intentional purchased-case/horn interfaces",
+  "margin_mm": 0.01,
+  "pairs": [
+    {
+      "fixed": "left.M5_XC330_horn",
+      "moving": "left.L6_Wrist_saddle",
+      "bounding_cylinder_radius_mm": 16.087624343789123,
+      "bounding_cylinder_y_mm": [
+        -20.010000100000003,
+        26.260000100000003
+      ],
+      "overlap_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "fixed": "left.M6_XC330_case",
+      "moving": "left.L6_Wrist_saddle",
+      "bounding_cylinder_radius_mm": 16.087624343789123,
+      "bounding_cylinder_y_mm": [
+        -20.010000100000003,
+        26.260000100000003
+      ],
+      "overlap_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "fixed": "left.F5_Exterior_fasteners",
+      "moving": "left.L6_Wrist_saddle",
+      "bounding_cylinder_radius_mm": 16.087624343789123,
+      "bounding_cylinder_y_mm": [
+        -20.010000100000003,
+        26.260000100000003
+      ],
+      "overlap_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "fixed": "left.L5_Forearm_bone",
+      "moving": "left.L6_Wrist_saddle",
+      "bounding_cylinder_radius_mm": 16.087624343789123,
+      "bounding_cylinder_y_mm": [
+        -20.010000100000003,
+        26.260000100000003
+      ],
+      "overlap_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "fixed": "left.L5_Forearm_bone",
+      "moving": "left.M6_XC330_horn",
+      "bounding_cylinder_radius_mm": 11.323708640406133,
+      "bounding_cylinder_y_mm": [
+        -29.610000000000003,
+        -19.989999843951058
+      ],
+      "overlap_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "fixed": "left.L5_Forearm_bone",
+      "moving": "left.M7_XC330_case",
+      "bounding_cylinder_radius_mm": 22.370679839379836,
+      "bounding_cylinder_y_mm": [
+        -9.510000000000073,
+        24.510000000000076
+      ],
+      "overlap_mm3": 0.0,
+      "clear": true
+    },
+    {
+      "fixed": "left.L5_Forearm_bone",
+      "moving": "left.F6_Exterior_fasteners",
+      "bounding_cylinder_radius_mm": 13.027104132640238,
+      "bounding_cylinder_y_mm": [
+        -15.81,
+        24.66
+      ],
+      "overlap_mm3": 0.0,
+      "clear": true
+    }
+  ],
+  "pass": true
+}
