@@ -19,7 +19,7 @@ These pictures are rendered from the CAD. The right printed parts are reflected 
 
 The left STEP masters retain the uploaded geometry and file contents. Use each side’s own folder: the right parts are no longer just a second copy of the left print files. The torso, foot and mast remain shared station components.
 
-Each arm uses **XM430-W210-T at J1/J2, XC330-T288-T at J4, and XL330-M288-T at J3/J5/J6/J7/J8**. A complete station uses 4 XM430, 2 XC330 and 10 XL330 motors, 26 printed pieces, one drilled aluminum mast and four crush sleeves. Read the current fit report before fabricating the changed arm parts or ordering their screws.
+Each arm uses **XM430-W210-T at J1/J2, XC330-T288-T at J4/J3/J5/J6/J7/J8**. A complete station uses 4 XM430, 12 XC330 motors, 26 printed pieces, one drilled aluminum mast and four crush sleeves. Read the current fit report before fabricating the changed arm parts or ordering their screws.
 
 ## Repository folders
 
@@ -49,6 +49,6 @@ The [hardware guide](Design/Hardware_buying_guide.md), [arm installation guide](
 
 The November 24 collision and export checks describe the previous geometry. They do **not** validate the November 28 masters or the newly mirrored right parts. The [current review](Checks/Handed_revision_review.md) states what was checked and the failures that remain. Physical printed fit, screw compatibility, cable routing, stiffness, joint zeros, encoder signs and powered follower commissioning still need verification.
 
-Use a regulated **11.1 V rail for XM430/XC330** and a separate **5 V rail for XL330**, following the [wiring guide](Design/Hardware_buying_guide.md#power-and-ttl-wiring). For this angle-only leader, keep torque disabled and support the arms. This mechanical CAD does not implement Hexfellow’s compliant controller.
+Use a regulated **12 V rail for both XM430/XC330**(You can technically make the same build with XL330 at J4/J3/J5/J6/J7/J8 but then you must use different power rail for them), following the [wiring guide](Design/Hardware_buying_guide.md#power-and-ttl-wiring). For this angle-only leader, keep torque disabled and support the arms. This mechanical CAD does not implement Hexfellow’s compliant controller.
 
 [Opening and posing the model](START_HERE.md) · [Current rebuild instructions](CAD_Source/handed/README.md) · [Design references](Design/Sources.md) · [Earlier grip travel illustration](Grip_travel.png)
