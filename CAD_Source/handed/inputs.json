@@ -1,0 +1,716 @@
+{
+  "source_commit": "e193ccae378b060bff491f21ee7a838d25a39f59",
+  "reference_commit": "0f343859d42897b6dcdd3e7c47ff4eb38b88b3b2",
+  "parts": [
+    {
+      "name": "F01_Arched_torso",
+      "side": "Frame",
+      "group": 0,
+      "kind": "print",
+      "file": "F01_Arched_torso.step",
+      "translation": [
+        -41.05897075109801,
+        0.0,
+        413.0
+      ],
+      "sha256": "13b96d00be507e40ca3e026bd71e7e6acdb48ca4e39e1622833228f51232709b",
+      "source_step": "Parts/Printable_STEP/F01_Arched_torso.step"
+    },
+    {
+      "name": "F02_Flared_table_foot",
+      "side": "Frame",
+      "group": 0,
+      "kind": "print",
+      "file": "F02_Flared_table_foot.step",
+      "translation": [
+        -96.0,
+        3.552713678800501e-14,
+        9.237055564881302e-14
+      ],
+      "sha256": "5db04ec4aaf799b996f7b5a2003282a572288119a648d63413dad34e46ba6550",
+      "source_step": "Parts/Printable_STEP/F02_Flared_table_foot.step"
+    },
+    {
+      "name": "F03_Square_mast_40x40x2_L453",
+      "side": "Frame",
+      "group": 0,
+      "kind": "stock"
+    },
+    {
+      "name": "F04_Mast_sleeve_1",
+      "side": "Frame",
+      "group": 0,
+      "kind": "stock"
+    },
+    {
+      "name": "F04_Mast_sleeve_2",
+      "side": "Frame",
+      "group": 0,
+      "kind": "stock"
+    },
+    {
+      "name": "F04_Mast_sleeve_3",
+      "side": "Frame",
+      "group": 0,
+      "kind": "stock"
+    },
+    {
+      "name": "F04_Mast_sleeve_4",
+      "side": "Frame",
+      "group": 0,
+      "kind": "stock"
+    },
+    {
+      "name": "F05_M6x65_post_pin_1",
+      "side": "Frame",
+      "group": 0,
+      "kind": "purchase"
+    },
+    {
+      "name": "F05_M6x75_post_pin_2",
+      "side": "Frame",
+      "group": 0,
+      "kind": "purchase"
+    },
+    {
+      "name": "F05_M6x65_post_pin_3",
+      "side": "Frame",
+      "group": 0,
+      "kind": "purchase"
+    },
+    {
+      "name": "F05_M6x65_post_pin_4",
+      "side": "Frame",
+      "group": 0,
+      "kind": "purchase"
+    },
+    {
+      "name": "L2_Upper_fork",
+      "side": "Left",
+      "group": 2,
+      "kind": "print",
+      "file": "L2_Upper_fork.step",
+      "translation": [
+        12.094610934209,
+        2.095061863969999,
+        82.345
+      ],
+      "sha256": "cdd340a44126f65321ea41c311c7a1a71ef33cad6fa61dc62d322c8d9e8f1612",
+      "source_step": "Left_arm/STEP/L2_Upper_fork.step"
+    },
+    {
+      "name": "L2_Upper_service_cheek",
+      "side": "Left",
+      "group": 2,
+      "kind": "print",
+      "file": "L2_Upper_service_cheek.step",
+      "translation": [
+        10.813629222281,
+        17.244412857018002,
+        82.345
+      ],
+      "sha256": "f5e49119d6fb69314cb48153b69e4f9c023d92130d782149f0aa8e080740820e",
+      "source_step": "Left_arm/STEP/L2_Upper_service_cheek.step"
+    },
+    {
+      "name": "L6_Wrist_saddle",
+      "side": "Left",
+      "group": 6,
+      "kind": "print",
+      "file": "L6_Wrist_saddle.step",
+      "translation": [
+        8.50423337414,
+        3.125,
+        445.090542581665
+      ],
+      "sha256": "939e007baf0026ea714bb5c4050507851146f416634eb57c32e207c01865135c",
+      "source_step": "Left_arm/STEP/L6_Wrist_saddle.step"
+    },
+    {
+      "name": "M2_XM430_case",
+      "side": "Left",
+      "group": 1,
+      "kind": "purchase"
+    },
+    {
+      "name": "M2_XM430_drive_horn",
+      "side": "Left",
+      "group": 2,
+      "kind": "purchase"
+    },
+    {
+      "name": "M2_XM430_idler",
+      "side": "Left",
+      "group": 2,
+      "kind": "purchase"
+    },
+    {
+      "name": "M3_XC330_case",
+      "side": "Left",
+      "group": 2,
+      "kind": "purchase"
+    },
+    {
+      "name": "M3_XC330_horn",
+      "side": "Left",
+      "group": 3,
+      "kind": "purchase"
+    },
+    {
+      "name": "M5_XC330_case",
+      "side": "Left",
+      "group": 4,
+      "kind": "purchase"
+    },
+    {
+      "name": "M5_XC330_horn",
+      "side": "Left",
+      "group": 5,
+      "kind": "purchase"
+    },
+    {
+      "name": "M6_XC330_case",
+      "side": "Left",
+      "group": 5,
+      "kind": "purchase"
+    },
+    {
+      "name": "M6_XC330_horn",
+      "side": "Left",
+      "group": 6,
+      "kind": "purchase"
+    },
+    {
+      "name": "M7_XC330_case",
+      "side": "Left",
+      "group": 6,
+      "kind": "purchase"
+    },
+    {
+      "name": "M7_XC330_horn",
+      "side": "Left",
+      "group": 7,
+      "kind": "purchase"
+    },
+    {
+      "name": "F1_Exterior_fasteners",
+      "side": "Left",
+      "group": 1,
+      "kind": "purchase"
+    },
+    {
+      "name": "F2_Exterior_fasteners",
+      "side": "Left",
+      "group": 2,
+      "kind": "purchase"
+    },
+    {
+      "name": "F5_Exterior_fasteners",
+      "side": "Left",
+      "group": 5,
+      "kind": "purchase"
+    },
+    {
+      "name": "F6_Exterior_fasteners",
+      "side": "Left",
+      "group": 6,
+      "kind": "purchase"
+    },
+    {
+      "name": "L3_Upper_bone",
+      "side": "Left",
+      "group": 3,
+      "kind": "print",
+      "file": "L3_Upper_bone_XC330.step",
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "ca9a4253f794c825ae5e3aca3fa0d7d2c42d4de97f65c37016fef5df665d3082",
+      "source_step": "Left_arm/STEP/L3_Upper_bone_XC330.step"
+    },
+    {
+      "name": "L4_Elbow_fork",
+      "side": "Left",
+      "group": 4,
+      "kind": "print",
+      "file": "L4_Elbow_fork_XC330.step",
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "4747f9e0444cd792e22d967f6986a9b0b5c6a9281962b00b50b74bb4fe4cba9d",
+      "source_step": "Left_arm/STEP/L4_Elbow_fork_XC330.step"
+    },
+    {
+      "name": "L4_Elbow_service_cheek",
+      "side": "Left",
+      "group": 4,
+      "kind": "print",
+      "file": "L4_Elbow_service_cheek_XC330.step",
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "e0e46c2fe64d07c14070d9f9253c938e92fa25918c3f76df2cee9260360fbb7e",
+      "source_step": "Left_arm/STEP/L4_Elbow_service_cheek_XC330.step"
+    },
+    {
+      "name": "L5_Forearm_bone",
+      "side": "Left",
+      "group": 5,
+      "kind": "print",
+      "file": "L5_Forearm_Stronger.step",
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "e7d53bffb15c8a11828708e17923e13fea39fce18671d6c0f5c8fcd7edd27f18",
+      "source_step": "Left_arm/STEP/L5_Forearm_Stronger.step"
+    },
+    {
+      "name": "M4_XC330_T288T_case",
+      "side": "Left",
+      "group": 3,
+      "kind": "purchase"
+    },
+    {
+      "name": "M4_XC330_T288T_horn",
+      "side": "Left",
+      "group": 4,
+      "kind": "purchase"
+    },
+    {
+      "name": "M4_XC330_T288T_idler",
+      "side": "Left",
+      "group": 4,
+      "kind": "purchase"
+    },
+    {
+      "name": "F3_Exterior_fasteners",
+      "side": "Left",
+      "group": 3,
+      "kind": "purchase"
+    },
+    {
+      "name": "F4_Exterior_fasteners",
+      "side": "Left",
+      "group": 4,
+      "kind": "purchase"
+    },
+    {
+      "name": "Left_FACTR_palm",
+      "side": "Left",
+      "group": 7,
+      "kind": "print",
+      "file": "Left_FACTR_palm.step",
+      "translation": [
+        -17.04086263071937,
+        0.7499242941845008,
+        446.4450000000003
+      ],
+      "sha256": "af69dcf520c12d24c883788c6ba6ed6b86674f90062c4060c847b832911df79b",
+      "source_step": "Left_arm/STEP/Left_FACTR_palm.step"
+    },
+    {
+      "name": "Left_FACTR_trigger",
+      "side": "Left",
+      "group": 8,
+      "kind": "print",
+      "file": "Left_FACTR_trigger.step",
+      "translation": [
+        6.094543245971568,
+        -15.050000000000013,
+        525.945
+      ],
+      "sha256": "4f2a5bf6f7f7e5da4968c04c33349c1114d6cf40bb97b7b6af4e236f54388d0e",
+      "source_step": "Left_arm/STEP/Left_FACTR_trigger.step"
+    },
+    {
+      "name": "J8_XC330_T288T_case",
+      "side": "Left",
+      "group": 7,
+      "kind": "purchase"
+    },
+    {
+      "name": "J8_XC330_T288T_horn",
+      "side": "Left",
+      "group": 8,
+      "kind": "purchase"
+    },
+    {
+      "name": "J7_grip_screws",
+      "side": "Left",
+      "group": 7,
+      "kind": "purchase"
+    },
+    {
+      "name": "J8_case_screws",
+      "side": "Left",
+      "group": 7,
+      "kind": "purchase"
+    },
+    {
+      "name": "J8_trigger_screws",
+      "side": "Left",
+      "group": 8,
+      "kind": "purchase"
+    },
+    {
+      "name": "J1_Fixed_external_drum",
+      "side": "Left",
+      "group": 0,
+      "kind": "print",
+      "file": "J1_Fixed_external_drum.step",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sha256": "f984ef18a14c720fea08c0dfffae6fc0491e14f5479d5f7073bc0436c3ad0f24",
+      "source_step": "Left_arm/STEP/J1_Fixed_external_drum.step"
+    },
+    {
+      "name": "J1_XM430_fixed_case",
+      "side": "Left",
+      "group": 0,
+      "kind": "purchase"
+    },
+    {
+      "name": "J1_XM430_drive_horn",
+      "side": "Left",
+      "group": 1,
+      "kind": "purchase"
+    },
+    {
+      "name": "J1_Drum_mount_M4x14",
+      "side": "Left",
+      "group": 0,
+      "kind": "purchase"
+    },
+    {
+      "name": "J1_Torso_M4_inserts",
+      "side": "Left",
+      "group": 0,
+      "kind": "purchase"
+    },
+    {
+      "name": "J1_Case_mount_M25x7",
+      "side": "Left",
+      "group": 0,
+      "kind": "purchase"
+    },
+    {
+      "name": "J1_Rotating_faceplate",
+      "side": "Left",
+      "group": 1,
+      "kind": "print",
+      "file": "J1_Rotating_faceplate.step",
+      "translation": [
+        0.0,
+        0.0,
+        53.00000000000001
+      ],
+      "sha256": "24bfb7087d21e6c91bfbe0aa7151a7c5b62c2990d6f0cc742df0a83384cf9900",
+      "source_step": "Left_arm/STEP/J1_Rotating_faceplate.step"
+    },
+    {
+      "name": "J1_J2_Swept_motor_saddle",
+      "side": "Left",
+      "group": 1,
+      "kind": "print",
+      "file": "J1_J2_Swept_motor_saddle.step",
+      "translation": [
+        -12.40416951001307,
+        -5.869830818483983,
+        44.04725356997159
+      ],
+      "sha256": "6dcd67a9c30d8b804d94c01511de35407b7897cb39ed6e410d34c88a4d2cb056",
+      "source_step": "Left_arm/STEP/J1_J2_Swept_motor_saddle.step"
+    },
+    {
+      "name": "J1_Horn_drive_screws_M2x6",
+      "side": "Left",
+      "group": 1,
+      "kind": "purchase"
+    },
+    {
+      "name": "J1_Saddle_screws_M3x10",
+      "side": "Left",
+      "group": 1,
+      "kind": "purchase"
+    },
+    {
+      "name": "J1_Saddle_captive_nuts_M3",
+      "side": "Left",
+      "group": 1,
+      "kind": "purchase"
+    }
+  ],
+  "arms": {
+    "Left": {
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          9.75,
+          0.0,
+          94.445
+        ],
+        [
+          9.75,
+          0.0,
+          192.0
+        ],
+        [
+          9.75,
+          0.0,
+          286.52
+        ],
+        [
+          9.75,
+          0.0,
+          373.0
+        ],
+        [
+          9.75,
+          0.0,
+          458.445
+        ],
+        [
+          32.75,
+          0.0,
+          458.445
+        ],
+        [
+          27.75,
+          -14.5,
+          535.945
+        ]
+      ],
+      "axes": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "angles": [
+        90.0,
+        100.0,
+        90.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        [
+          -160.0,
+          160.0
+        ],
+        [
+          -70.0,
+          125.0
+        ],
+        [
+          -160.0,
+          160.0
+        ],
+        [
+          -60.0,
+          125.0
+        ],
+        [
+          -160.0,
+          160.0
+        ],
+        [
+          -50.0,
+          50.0
+        ],
+        [
+          -45.0,
+          45.0
+        ],
+        [
+          0.0,
+          30.0
+        ]
+      ]
+    },
+    "Right": {
+      "points": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          9.75,
+          0.0,
+          94.445
+        ],
+        [
+          9.75,
+          0.0,
+          192.0
+        ],
+        [
+          9.75,
+          0.0,
+          286.52
+        ],
+        [
+          9.75,
+          0.0,
+          373.0
+        ],
+        [
+          9.75,
+          0.0,
+          458.445
+        ],
+        [
+          32.75,
+          0.0,
+          458.445
+        ],
+        [
+          27.75,
+          14.5,
+          535.945
+        ]
+      ],
+      "axes": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "angles": [
+        -90.0,
+        100.0,
+        -90.0,
+        90.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limits": [
+        [
+          -160.0,
+          160.0
+        ],
+        [
+          -70.0,
+          125.0
+        ],
+        [
+          -160.0,
+          160.0
+        ],
+        [
+          -60.0,
+          125.0
+        ],
+        [
+          -160.0,
+          160.0
+        ],
+        [
+          -50.0,
+          50.0
+        ],
+        [
+          -45.0,
+          45.0
+        ],
+        [
+          0.0,
+          30.0
+        ]
+      ]
+    }
+  }
+}

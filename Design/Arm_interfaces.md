@@ -1,8 +1,10 @@
 # Assemble the arms and grips
 
-Each arm uses XM430-W210-T at J1/J2, **XC330-T288-T at J4**, and XL330-M288-T at J3/J5/J6/J7/J8. J2 and J4 both use a driven horn and a rear idler, but their motor sizes and fasteners are different. The new L3 cradle holds both sides of the **fixed J4 case**; the L4 fork and service cheek rotate with its horn and idler. Use the matching side STEP for motor orientation, cable outlets and neutral horn clocking. [Left arm](../Assemblies/Left_leader.step) · [Right arm](../Assemblies/Right_leader.step) · [Buying guide](Hardware_buying_guide.md)
+**November 28 handed revision:** the uploaded arm parts have unresolved elbow interference and J3 mounting gaps. Several screw-seat lands are now 2.3–2.4 mm rather than the 3 mm assumed by earlier callouts. Changed-interface screw lengths and engagement must be rechecked; the older 2 × 10 TAP projection claims below are not qualified for these new parts. The detailed callouts below are retained from the November 24 revision. No replacement purchase specification is approved by this update. See the [current measurements](../Checks/Handed_revision_review.md) before fabrication.
 
-This revision replaces only L3, the two L4 pieces and the preferred reinforced L5. The other standalone parts retain their existing interfaces. Dimensions below are nominal CAD measurements; qualify screw threads and the actual printed fit before duplicating both arms.
+Each arm uses XM430-W210-T at J1/J2, **XC330-T288-T at J4**, and XL330-M288-T at J3/J5/J6/J7/J8. J2 and J4 both use a driven horn and a rear idler, but their motor sizes and fasteners are different. The new L3 cradle holds both sides of the **fixed J4 case**; the L4 fork and service cheek rotate with its horn and idler. Use the matching side STEP for motor orientation, cable outlets and neutral horn clocking. [Left arm](../Left_arm/Assemblies/Left_leader.step) · [Right arm](../Right_arm/Assemblies/Right_leader.step) · [Buying guide](Hardware_buying_guide.md)
+
+The November 24 revision described below replaced only L3, the two L4 pieces and the preferred reinforced L5. The November 28 upload additionally changes L2 and L6; consult the current review for those interfaces. Dimensions below are nominal CAD measurements; qualify screw threads and the actual printed fit before duplicating both arms.
 
 ## Screw locations per arm
 

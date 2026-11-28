@@ -1,0 +1,24 @@
+[
+  {
+    "path": "Assemblies/Bimanual_leader.step",
+    "occurrences": 101,
+    "max_centroid_drift_mm": 0.0013710659073570286,
+    "adaptive_integration": [
+      "Right_J1_J2_Swept_motor_saddle"
+    ]
+  },
+  {
+    "path": "Left_arm/Assemblies/Left_leader.step",
+    "occurrences": 45,
+    "max_centroid_drift_mm": 0.00011415301836995573,
+    "adaptive_integration": []
+  },
+  {
+    "path": "Right_arm/Assemblies/Right_leader.step",
+    "occurrences": 45,
+    "max_centroid_drift_mm": 0.0013710659073570286,
+    "adaptive_integration": [
+      "Right_J1_J2_Swept_motor_saddle"
+    ]
+  }
+]

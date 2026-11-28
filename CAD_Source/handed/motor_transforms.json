@@ -1,0 +1,542 @@
+{
+  "M2_XM430_case": {
+    "joint": 2,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        188.89
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M2_XM430_drive_horn": {
+    "joint": 2,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        188.89
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M2_XM430_idler": {
+    "joint": 2,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        188.89
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M3_XC330_case": {
+    "joint": 3,
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        19.5
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M3_XC330_horn": {
+    "joint": 3,
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        19.5
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M5_XC330_case": {
+    "joint": 5,
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        19.5
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M5_XC330_horn": {
+    "joint": 5,
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        19.5
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M6_XC330_case": {
+    "joint": 6,
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        19.5
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M6_XC330_horn": {
+    "joint": 6,
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        19.5
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M7_XC330_case": {
+    "joint": 7,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        916.89
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M7_XC330_horn": {
+    "joint": 7,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        916.89
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M4_XC330_T288T_case": {
+    "joint": 4,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        573.04
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M4_XC330_T288T_horn": {
+    "joint": 4,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        573.04
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "M4_XC330_T288T_idler": {
+    "joint": 4,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        573.04
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "J8_XC330_T288T_case": {
+    "joint": 8,
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        55.5
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "J8_XC330_T288T_horn": {
+    "joint": 8,
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        55.5
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "J1_XM430_fixed_case": {
+    "joint": 1,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  },
+  "J1_XM430_drive_horn": {
+    "joint": 1,
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "method": "proper rigid placement; vendor-native X width symmetry is used only to derive rotation"
+  }
+}

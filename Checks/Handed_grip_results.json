@@ -1,0 +1,22 @@
+[
+  {
+    "path": "Left_arm/Assemblies/Grip_released.step",
+    "occurrences": 7,
+    "trigger_angle_deg": 0.0
+  },
+  {
+    "path": "Left_arm/Assemblies/Grip_squeezed.step",
+    "occurrences": 7,
+    "trigger_angle_deg": 30.0
+  },
+  {
+    "path": "Right_arm/Assemblies/Grip_released.step",
+    "occurrences": 7,
+    "trigger_angle_deg": 0.0
+  },
+  {
+    "path": "Right_arm/Assemblies/Grip_squeezed.step",
+    "occurrences": 7,
+    "trigger_angle_deg": 30.0
+  }
+]

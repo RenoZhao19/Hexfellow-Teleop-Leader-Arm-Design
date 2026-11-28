@@ -1,34 +1,43 @@
-# Open, inspect and build the leader
+# Open and inspect the leader
 
-Download the repository with **Code → Download ZIP** on GitHub and extract it. The models use millimeters. The STEP assemblies open at fixed poses and the native FreeCAD assembly exposes each joint angle.
+Download the repository with **Code → Download ZIP** on GitHub and extract it. All CAD dimensions are millimeters. STEP assemblies contain a fixed pose; the native FreeCAD assembly exposes each joint angle.
 
-| To inspect | File |
+**The current handed revision has unresolved mounting fit issues and is not ready to print.** Read [the current review](Checks/Handed_revision_review.md) before fabrication. The uploaded left parts are preserved, and the right printed geometry is mirrored from them. No automatic correction of the reported gaps or overlaps has been applied.
+
+| To inspect | File or folder |
 | --- | --- |
-| Complete station in its working pose | [Bimanual_leader.step](Assemblies/Bimanual_leader.step) |
-| A single shoulder, arm and hand | [Left_leader.step](Assemblies/Left_leader.step) · [Right_leader.step](Assemblies/Right_leader.step) |
-| Both arms with adjustable joint angles | [Poseable_leader.FCStd](Assemblies/Poseable_leader.FCStd) |
-| Grip endpoints in the same coordinate system | [Grip_released.step](Assemblies/Grip_released.step) · [Grip_squeezed.step](Assemblies/Grip_squeezed.step) |
-| Individual part dimensions, solid models and meshes | [Part quantities](Design/CAD_parts_and_quantities.csv) · [Printable STEP](Parts/Printable_STEP/) · [Printable STL](Parts/Printable_STL/) · [Metal STEP](Parts/Metal/) |
+| Complete symmetric station | [Bimanual_leader.step](Assemblies/Bimanual_leader.step) |
+| Left shoulder, arm and hand | [Left_leader.step](Left_arm/Assemblies/Left_leader.step) |
+| Right shoulder, arm and hand | [Right_leader.step](Right_arm/Assemblies/Right_leader.step) |
+| Both arms with editable joint angles | [Poseable_leader.FCStd](Assemblies/Poseable_leader.FCStd) |
+| Left grip travel endpoints | [Released](Left_arm/Assemblies/Grip_released.step) · [Squeezed](Left_arm/Assemblies/Grip_squeezed.step) |
+| Right grip travel endpoints | [Released](Right_arm/Assemblies/Grip_released.step) · [Squeezed](Right_arm/Assemblies/Grip_squeezed.step) |
+| Left part solids and meshes | [Left STEP](Left_arm/STEP/) · [Left STL](Left_arm/STL/) |
+| Right part solids and meshes | [Right STEP](Right_arm/STEP/) · [Right STL](Right_arm/STL/) |
+| Shared torso, foot and metal pieces | [Shared STEP](Parts/Printable_STEP/) · [Shared STL](Parts/Printable_STL/) · [Metal STEP](Parts/Metal/) |
+| Quantities and current findings | [Part quantities](Design/CAD_parts_and_quantities.csv) · [Handed revision review](Checks/Handed_revision_review.md) |
 
 ## Inspect and move the assembly
 
-**Fusion.** Upload the complete STEP through the Data Panel, then open it and expand the component tree. Hide the fixed shoulder drum or section through it to see how the factory horn drives the faceplate.
+**Fusion.** Upload the complete STEP through the Data Panel, then open it and expand the component tree. Hide the fixed shoulder drum or section through it to inspect the motor, factory horn and mounting hardware.
 
-**FreeCAD.** Open the FCStd, expand **Left arm and trigger** or **Right arm and trigger**, and select a joint. In the **Data** tab edit **JointAngle** in degrees. For example, move the left J4 elbow from 90° to 95°, or change the left squeeze trigger from 0° to 30°. The CAD lets you select angles that cause interference. The current check report distinguishes the rechecked paths from known colliding poses; independent joint limits do not guarantee clearance. [Workspace checks and pose data](Checks/Collision_and_workspace.md)
+**FreeCAD.** Open the FCStd, expand **Left arm and trigger** or **Right arm and trigger**, and select a joint. In the **Data** tab edit **JointAngle** in degrees. The file can display intersecting positions; moving a joint successfully in CAD is not a collision check.
 
-| Working pose | J1 | J2 | J3 | J4 | J5 | J6 | J7 | Trigger |
+| Overview pose | J1 | J2 | J3 | J4 | J5 | J6 | J7 | Trigger |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Left | 90° | 100° | 90° | 90° | 0° | 0° | 0° | 0° |
 | Right | −90° | 100° | −90° | 90° | 0° | 0° | 0° | 0° |
 
-The tabletop defines zero height. +X points toward the workspace, +Y toward the left arm and +Z upward. At zero joint angles the two J2 axes are 318.89 mm apart. Encoder direction, joint zero and the transform from the hand to the follower tool need calibration on the actual station. [Joint conventions and dimensions](Checks/Hexfellow_geometry.md)
+For a symmetric pose, use right angles `[-q1, +q2, -q3, +q4, -q5, +q6, -q7]` relative to the left. This is a CAD convention; actual encoder directions and zeros must be calibrated separately. The real servo bodies are rotated into their right-hand positions, not geometrically reflected.
 
-## Build in this order
+The tabletop defines zero height. +X points toward the workspace, +Y toward the left arm and +Z upward. The shoulder mounting faces remain 130 mm apart. [Joint conventions](Checks/Hexfellow_geometry.md)
 
-1. Check the quantities supplied in your motor kits, choose the bench bolts for your tabletop thickness and source the remaining items. The current elbow mount fits an XC330-T288-T and requires an X330 rear idler; J1 and J2 remain XM430. [Buying guide and joint-by-joint fasteners](Design/Hardware_buying_guide.md)
-2. Print the parts listed in the quantity table at 100% scale in millimeters. The largest torso print measures 166.5 × 130 × 189.5 mm in its export axes. Slice the actual quantities on your printer to estimate print time and filament use. If upgrading an existing external-drum build, only L3, both L4 pieces and the reinforced L5 need replacement. Print and fit one changed set before duplicating it. Use the two metal STEP designs to prepare the drilled mast and four sleeves. [Fabrication inventory](Design/CAD_parts_and_quantities.csv) · [Frame dimensions](Design/Frame_and_shoulder.md)
-3. Build and secure the stand, then fit the fixed shoulder drum, J1 horn, rotating faceplate and J2 saddle. Check wire and tool access before installing the upper arm. [Illustrated installation](Design/Shoulder_assembly.md)
-4. Work outward from J2 to the wrist and grip. Keep the arm supported while checking drive screws, passive idlers and both trigger stops. [Arm installation](Design/Arm_interfaces.md) · [Palm and trigger](Design/FACTR_grip.md)
-5. With one full arm supported, check faceplate play, saddle deflection, cable motion and the clearance to the drum throughout the intended motion. Use the regulated 11.1 V XM430/XC330 rail and separate 5 V XL330 rail. Powered bring-up needs verified motor IDs, model numbers, zero offsets and encoder signs before coupling to the follower. For this angle-only leader keep torque disabled, with the arm supported. [Gravity and actuator data](Checks/Gravity_and_actuators.md)
+## Before fabrication
 
-The current release is a mechanical prototype for hand-supported angle-only teleoperation. Measurements on the physical station are still needed to establish fit, stiffness, cable clearance and comfortable operation. Force reflection is not a requirement for this build. To modify the geometry, use the [CAD source and rebuild instructions](CAD_Source/README.txt).
+Resolve the two 0.7 mm elbow horn/idler interferences, the 1.8 mm J3 case gap and the 1.3 mm J3 horn gap documented in the current review. Recheck screw lengths where the uploaded parts changed the screw-seat thickness. Measurements of the physical motors can establish whether their installed hardware matches the reference CAD. The previous release’s fit and motion reports do not qualify these new interfaces.
+
+The unchanged torso connection uses short M4 heat-set inserts. Attach the empty drum to the torso first, then install the motor and rotating plate. The [shoulder assembly guide](Design/Shoulder_assembly.md) gives this sequence; an opening through the torso’s inner face is not needed.
+
+After the mounting issues are resolved, use the matching side folders and [quantity table](Design/CAD_parts_and_quantities.csv), then the [hardware guide](Design/Hardware_buying_guide.md), [arm guide](Design/Arm_interfaces.md), and [grip guide](Design/FACTR_grip.md). Physical print fit, fastener retention, cable sweep and stiffness need a supported bench check. Use separate voltage rails as specified in the wiring guide and verify motor IDs, joint zeros and encoder signs before coupling to Hexfellow.
+
+[Current CAD rebuild instructions](CAD_Source/handed/README.md)

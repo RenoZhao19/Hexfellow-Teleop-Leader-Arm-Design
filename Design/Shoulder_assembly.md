@@ -1,6 +1,6 @@
 # Assemble the external-drum shoulder
 
-Each side has three shoulder prints. **The drum stays fixed to the torso. The round faceplate turns with the J1 horn. The swept saddle carries the J2 motor.** Build the first side with its arm supported and the power disconnected. Both shoulders use the same parts. The complete assembly STEP shows their opposite installed orientations. [Whole station](../Assemblies/Bimanual_leader.step) · [Hardware buying guide](Hardware_buying_guide.md)
+Each side has three shoulder prints. **The drum stays fixed to the torso. The round faceplate turns with the J1 horn. The swept saddle carries the J2 motor.** Build the first side with its arm supported and the power disconnected. Use the matching [left-side files](../Left_arm/STEP/) and [right-side files](../Right_arm/STEP/). The complete assembly STEP shows their opposite installed orientations. [Whole station](../Assemblies/Bimanual_leader.step) · [Hardware buying guide](Hardware_buying_guide.md)
 
 ![Exploded external shoulder showing the fixed drum, J1 servo, faceplate, captured nuts and J2 saddle](../Images/Shoulder_cartridge.png)
 
