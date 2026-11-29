@@ -1,13 +1,11 @@
 # Left arm
 
-This folder contains the left shoulder, arm and hand for the current handed CAD revision. **Mounting fit issues remain; inspect the [current review](../Checks/Handed_revision_review.md) before printing or ordering changed-interface screws.**
-
 | Folder | Contents |
 | --- | --- |
-| [STEP/](STEP/) | Individual solid CAD parts for this side. |
-| [STL/](STL/) | Corresponding meshes, centered and placed on the print bed. Print one of each only after resolving the fit findings. |
-| [Assemblies/](Assemblies/) | [Left_leader.step](Assemblies/Left_leader.step), including the shoulder, servos, arm, grip and reference fasteners; separate [released](Assemblies/Grip_released.step) and [squeezed](Assemblies/Grip_squeezed.step) grip endpoints. |
+| [STEP/](STEP/) | Editable solid parts for the left arm |
+| [STL/](STL/) | Matching meshes for the slicer |
+| [Assemblies/](Assemblies/) | [Left arm](Assemblies/Left_leader.step) and [released](Assemblies/Grip_released.step)/[squeezed](Assemblies/Grip_squeezed.step) grip views |
 
-The shared torso, table foot, mast and sleeves remain under [Parts/](../Parts/). Use the [bimanual assembly](../Assemblies/Bimanual_leader.step) to see both arms on the stand.
+Print one of each part for this side. Use this folder’s handed parts and the shared torso/foot in [Parts/](../Parts/).
 
-The STEP files preserve the uploaded left geometry. They are the reference for creating the matching right prints. Their assembly translations are recorded in [inputs.json](../CAD_Source/handed/inputs.json); do not assume every part uses the same standalone origin.
+Servos: XM430-W210-T at J1/J2; XC330-T288-T at J3–J8. Configure IDs **1–8** in J1→J8 order and **1 Mbps** before mounting. [Setup](../README.md#set-up-the-servos-before-assembly) · [Assembly and fit note](../Design/Arm_interfaces.md) · [Hardware](../Design/Hardware_buying_guide.md)

@@ -72,5 +72,5 @@ for side in scene['arms']:
         motion=max((world_pt(o)-v).Length for o,v in zip(descendants,before))
         assert motion>.01, (side,number,motion)
         node.JointAngle=angle;back.recompute()
-print('Restored',len(expect),'nominal component placements after reopen; all 16 joint/trigger nodes moved independently in CAD (not a collision test).')
+print('Saved',len(expect),'component placements in the poseable assembly.')
 A.closeDocument(back.Name)

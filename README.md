@@ -1,54 +1,55 @@
 # Hexfellow teleoperation leader
 
-I’m working toward reproducing FACTR 2 on the Hexfellow MAVER X4 and exploring manipulation tasks with it. This repository contains a two-handed leader for hand-supported joint-angle teleoperation. Each arm has seven joints and a finger trigger for the follower’s GP80 gripper. The joint layout and shoulder spacing follow the Hexfellow model at 65% scale; leader force feedback is not required.
+I’m working toward reproducing FACTR 2 on the Hexfellow MAVER X4 and exploring manipulation tasks with it. This is a two-handed, hand-supported leader for joint-angle teleoperation. Each arm has seven joints and a finger trigger for the GP80 gripper. The joint layout and shoulder spacing follow Hexfellow at 65% scale; leader force feedback is not required.
 
-**Current revision: CAD review with unresolved fit issues — not ready to print.** This revision preserves Reno’s November 28 left-arm STEP files and creates matching right-side prints. At the modeled mounting positions, the two L4 mating faces overlap the elbow horn and rear idler by 0.7 mm each; the J3 case and horn interfaces have 1.8 mm and 1.3 mm gaps. Changed screw-seat thicknesses also require a fresh screw-length check. These findings have not been repaired. [Current measurements and limits](Checks/Handed_revision_review.md)
-
-| Symmetric front overview | Three-quarter overview |
+| Front view | Three-quarter view |
 | --- | --- |
-| ![Current handed CAD assembly, front view; unresolved mounting fit issues remain](Images/Bimanual_symmetric_front.png) | ![Current handed CAD assembly, three-quarter view; unresolved mounting fit issues remain](Images/Bimanual_symmetric_overview.png) |
+| ![Symmetric bimanual leader](Images/Bimanual_symmetric_front.png) | ![Bimanual leader overview](Images/Bimanual_symmetric_overview.png) |
 
-These pictures are rendered from the CAD. The right printed parts are reflected from the left design. Actual servo models use proper rotations, preserving their physical horn, idler and case geometry. A symmetric picture does not establish mechanical fit.
-
-## Inspect the current design
+## Design files
 
 - [Complete bimanual STEP](Assemblies/Bimanual_leader.step) · [Poseable FreeCAD model](Assemblies/Poseable_leader.FCStd)
-- [Left arm assembly](Left_arm/Assemblies/Left_leader.step) · [Left STEP parts](Left_arm/STEP/) · [Left STL parts](Left_arm/STL/)
-- [Right arm assembly](Right_arm/Assemblies/Right_leader.step) · [Right STEP parts](Right_arm/STEP/) · [Right STL parts](Right_arm/STL/)
-- [Shared torso and foot STEP](Parts/Printable_STEP/) · [Shared STL](Parts/Printable_STL/) · [Metal mast and sleeves](Parts/Metal/)
+- [Left arm](Left_arm/) · [Right arm](Right_arm/) — each contains its own STEP parts, STL prints and assemblies.
+- [Shared torso and foot](Parts/Printable_STEP/) · [Shared STL prints](Parts/Printable_STL/) · [Metal mast and sleeves](Parts/Metal/)
 
-The left STEP masters retain the uploaded geometry and file contents. Use each side’s own folder: the right parts are no longer just a second copy of the left print files. The torso, foot and mast remain shared station components.
+Open STEP files in Fusion or FreeCAD and STL files in your slicer. [Opening and editing the CAD](START_HERE.md)
 
-Each arm uses **XM430-W210-T at J1/J2, XC330-T288-T at J4/J3/J5/J6/J7/J8**. A complete station uses 4 XM430, 12 XC330 motors, 26 printed pieces, one drilled aluminum mast and four crush sleeves. Read the current fit report before fabricating the changed arm parts or ordering their screws.
+## Hardware
+
+| Joints | Servo | Both arms |
+| --- | --- | ---: |
+| J1–J2 | DYNAMIXEL XM430-W210-T | 4 |
+| J3–J8, including the trigger | DYNAMIXEL XC330-T288-T | 12 |
+
+The station also uses 26 printed pieces, a **40 × 40 × 2 mm aluminum tube cut to 453 mm**, four internal metal sleeves, and mounting hardware. Both motor types share a regulated **12 V supply**; keep its output within the XC330’s 12 V maximum.
+
+[Hardware and screws](Design/Hardware_buying_guide.md) · [Part quantities](Design/CAD_parts_and_quantities.csv) · [Shoulder and stand assembly](Design/Shoulder_assembly.md) · [Arm assembly](Design/Arm_interfaces.md) · [Grip assembly](Design/FACTR_grip.md)
+
+Known mounting-fit issues remain in the current CAD; see the short note in the [arm guide](Design/Arm_interfaces.md) before fabricating the affected parts.
+
+## Set up the servos before assembly
+
+**It is highly recommended to configure each servo in [DYNAMIXEL Wizard 2.0](https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_wizard2/) before mounting it on the build.** These are the settings used for this teleop:
+
+| Setting | Left arm | Right arm |
+| --- | --- | --- |
+| IDs, in J1 → J8 order | **1–8** | **11–18** |
+| Baud rate | **1 Mbps (1,000,000 bps)** | **1 Mbps (1,000,000 bps)** |
+| Protocol | DYNAMIXEL Protocol 2.0 | DYNAMIXEL Protocol 2.0 |
+
+Connect and configure one servo at a time so the default IDs do not conflict. Assign its ID and baud rate, verify that it reconnects at 1 Mbps, and label it with its joint and side. Then mount the servos and daisy-chain them with power off.
+
+**Every servo on a chain and the teleop connection must use the same baud rate.** Scan the completed chains at 1 Mbps and confirm all 16 IDs. For this hand-supported, angle-only leader, read positions with torque disabled and calibrate each arm’s joint zeros and directions before enabling the follower.
 
 ## Repository folders
 
-| Folder | What’s inside |
+| Folder | Contents |
 | --- | --- |
-| [Left_arm/](Left_arm/) | The authoritative left STEP parts, their STL meshes, and the assembled left shoulder, arm and hand. |
-| [Right_arm/](Right_arm/) | Matching right STEP parts, STL meshes, and the assembled right shoulder, arm and hand. |
-| [Assemblies/](Assemblies/) | The complete bimanual STEP and poseable FreeCAD station. |
-| [Parts/Printable_STEP/](Parts/Printable_STEP/) | Shared printed torso and table foot as solid CAD. |
-| [Parts/Printable_STL/](Parts/Printable_STL/) | Shared torso and foot meshes for the slicer. |
-| [Parts/Metal/](Parts/Metal/) | STEP models for the drilled 40 × 40 × 2 mm aluminum mast and its internal crush sleeves. |
-| [Design/](Design/) | Assembly instructions, hardware references, quantities and mounting dimensions. Changed arm interfaces still need the checks identified in the current review. |
-| [Design/Licenses/](Design/Licenses/) | The upstream Apache 2.0 license for the FACTR grip. |
-| [Images/](Images/) | Current CAD overviews, installation diagrams and retained screenshots of earlier revisions. |
-| [Checks/](Checks/) | Measurement and verification reports. Start with [Handed_revision_review.md](Checks/Handed_revision_review.md); earlier reports apply to their named revisions. |
-| [CAD_Source/handed/](CAD_Source/handed/) | The current assembly, mirroring, export, validation and rendering workflow, with pinned reference hardware geometry. |
-| [CAD_Source/arm/](CAD_Source/arm/) | Earlier arm generators and ROBOTIS input references, retained for design history. |
-| [CAD_Source/frame/source/](CAD_Source/frame/source/) | Earlier generators for the shared frame and shoulder components. |
-| [CAD_Source/grip/](CAD_Source/grip/) | Original FACTR grip geometry and earlier adaptation scripts. |
-| [CAD_Source/integration/](CAD_Source/integration/) | Original joint conventions and export helpers, plus checks for earlier releases. |
+| [Left_arm/](Left_arm/), [Right_arm/](Right_arm/) | Side-specific parts, print files and assemblies |
+| [Assemblies/](Assemblies/) | Complete station STEP and FreeCAD model |
+| [Parts/](Parts/) | Shared torso, foot and metal parts |
+| [Design/](Design/) | Assembly guides, hardware list, quantities and references |
+| [Images/](Images/) | Current overviews and assembly illustrations |
+| [CAD_Source/](CAD_Source/) | Optional scripts and inputs for rebuilding the current CAD |
 
-## Assembly references and validation limits
-
-The [shoulder assembly guide](Design/Shoulder_assembly.md) explains the unchanged stand and torso connection. Each empty shoulder drum bolts into **blind M4 heat-set inserts on the torso’s outward face** before the motor and rotating faceplate are installed. No inner through-hole or inner nut is required.
-
-The [hardware guide](Design/Hardware_buying_guide.md), [arm installation guide](Design/Arm_interfaces.md), and [quantity table](Design/CAD_parts_and_quantities.csv) identify the components. The previous screw-length recommendations for changed arm interfaces must be rechecked against the new lands, gaps and elbow interference; they are not newly qualified purchasing instructions.
-
-The November 24 collision and export checks describe the previous geometry. They do **not** validate the November 28 masters or the newly mirrored right parts. The [current review](Checks/Handed_revision_review.md) states what was checked and the failures that remain. Physical printed fit, screw compatibility, cable routing, stiffness, joint zeros, encoder signs and powered follower commissioning still need verification.
-
-Use a regulated **12 V rail for both XM430/XC330**(You can technically make the same build with XL330 at J4/J3/J5/J6/J7/J8 but then you must use different power rail for them), following the [wiring guide](Design/Hardware_buying_guide.md#power-and-ttl-wiring). For this angle-only leader, keep torque disabled and support the arms. This mechanical CAD does not implement Hexfellow’s compliant controller.
-
-[Opening and posing the model](START_HERE.md) · [Current rebuild instructions](CAD_Source/handed/README.md) · [Design references](Design/Sources.md) · [Earlier grip travel illustration](Grip_travel.png)
+[FACTR, Hexfellow and ROBOTIS references](Design/Sources.md)

@@ -10,7 +10,7 @@ import MeshPart
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-for row in json.loads((HERE/'manufacturing.json').read_text()):
+for row in json.loads((HERE/'out/manufacturing.json').read_text()):
     path = ROOT/row['stl']
     mesh = Mesh.Mesh(str(path))
     shape = Part.read(str(ROOT/row['step']))

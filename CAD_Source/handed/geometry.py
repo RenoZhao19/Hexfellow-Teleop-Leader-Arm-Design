@@ -30,8 +30,3 @@ def fk(side,angles,points=PIVOTS,axes=SHAFTS):
 
 def xyz(m,p):
     return m[:3,:3]@p+m[:3,3]
-
-if __name__=='__main__':
-    for q in [[90,110,90,90,0,0,0],[85,102,70,90,0,0,0],[90,95,90,88,0,0,0],[80,100,55,90,0,0,0],[80,110,58,90,0,0,0]]:
-        f=fk('Left',q)
-        print(q, [np.round(xyz(f[i],PIVOTS[i]),1).tolist() for i in [1,3,5,6]],'end +X',np.round(f[7][:3,0],2))

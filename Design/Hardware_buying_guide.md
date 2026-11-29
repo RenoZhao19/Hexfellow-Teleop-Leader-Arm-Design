@@ -1,71 +1,68 @@
-# Hardware buying guide · external-drum leader
+# Hardware buying guide
 
-**November 28 handed revision:** the uploaded arm parts have unresolved elbow interference and J3 mounting gaps. Several screw-seat lands are now 2.3–2.4 mm rather than the 3 mm assumed by earlier callouts. Changed-interface screw lengths and engagement must be rechecked; the older 2 × 10 TAP projection claims below are not qualified for these new parts. The detailed callouts below are retained from the November 24 revision. No replacement purchase specification is approved by this update. See the [current measurements](../Checks/Handed_revision_review.md) before fabrication.
+Quantities cover **both arms**. Use the matching [left](../Left_arm/) and [right](../Right_arm/) parts, plus the shared torso and foot. The build contains **26 printed pieces**, one aluminum mast and four internal sleeves. [Part quantities](CAD_parts_and_quantities.csv) · [Assembly instructions](Arm_interfaces.md)
 
-The quantities below cover one tabletop station, both arms and both triggers. Each arm uses **two XM430-W210-T** at J1/J2, **one XC330-T288-T** at J4, and **five XL330-M288-T** at J3/J5/J6/J7/J8. J1 drives the external faceplate directly through the XM430 horn. J2 uses an X430 rear idler; J4 requires the different X330 rear idler.
+## Motors and electronics
 
-**November 24 reference inventory: 26 prints from 16 designs and 5 metal pieces from 2 designs.** The current handed revision separates the left and right print files; use the linked current quantity table after resolving its fit findings. The metal pieces are one mast and four internal sleeves. The nominal installed count remains **174 external mounting screws** including the four bench bolts. Keep all **16 factory driven-horn retainers**, plus **2 X330 rear-idler retaining screws**, one per elbow as represented in the supplier CAD. There are 22 loose nuts, 32 flat mounting washers, **8 additional 0.3 mm case shims**, 4 XM430 horn thrust washers and 8 heat-set inserts. These quantities exclude spare kit hardware, cables and the fasteners already inside the servos. [Print quantities](CAD_parts_and_quantities.csv) · [Shoulder assembly](Shoulder_assembly.md) · [Arm and grip assembly](Arm_interfaces.md)
+| Item | Quantity | Location |
+| --- | ---: | --- |
+| [DYNAMIXEL XM430-W210-T](https://emanual.robotis.com/docs/en/dxl/x/xm430-w210/) | 4 | J1 and J2 on each arm |
+| [DYNAMIXEL XC330-T288-T](https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/) | 12 | J3 through J8 on each arm |
+| HN12-N101 driven horn, factory center screw and thrust washer | 4 sets | XM430 outputs; inventory the motor boxes first |
+| HN12-I101 rear idler, bearing and DC12 cap | 2 sets | J2 rear support |
+| [FPX330-H101 4pcs Set](https://robotis.us/products/fpx330-h101-4pcs-set) | 1 kit; use 2 idlers/caps | J4 rear support; use the matching retaining screws |
+| XC330 stock horns and factory center retainers | 12 sets | Keep these with their motors |
+| U2D2 or compatible TTL interface, USB cable and power distribution | 1 system | Teleoperation communications |
+| Regulated 12 V supply | 1 system | Shared XM430/XC330 power; size for the actual load |
+| X-series three-pin TTL leads | 14 inter-motor leads, plus controller lead(s) | Seven spans per arm; choose lengths with joint movement in mind |
 
-## Order list
+**Configure the servos in DYNAMIXEL Wizard 2.0 before mounting them.** This build uses left-arm IDs **1–8**, right-arm IDs **11–18**, and **1 Mbps** on every servo and the teleop connection. See the [README setup steps](../README.md).
 
-All dimensions are in mm. A machine screw is specified as diameter × pitch × **under-head length**. Every screw in this build seats on a flat underside. Ø refers to diameter and AF to width across flats. Keep the two different M2 × 6 machine heads, the two M2.5 × 7 machine heads, and the XL330 plastic taps in separate bags. Order quantities are installed counts. Subtract matching items already in your motor boxes.
+## Stand and shoulder hardware
 
-| Specify when ordering | Per station | Used at | Fit or source |
-|---|---:|---|---|
-| 6061 square aluminum tube, 40 × 40 × 2 wall, cut length **453** | 1 | F03 post | Center four Ø6.6 cross holes from the lower cut end at 18, 56, 419 and 442. See the drilling directions before cutting. [Mast drilling layout](Shoulder_assembly.md#prepare-the-stand) |
-| Aluminum crush sleeve, Ø10 outside × Ø6.6 bore × 36 long | 4 | Inside F03 at each crossbolt | Cut and face tube or drill aluminum rod. Gauge the actual inside width. A sleeve must bear on both walls. [Metal STEP files](../Parts/Metal/) |
-| M6 × 1.0 × 75 hex-head bolt, 10 AF | 1 | F02 lower crossbolt at 18 | Use a flat washer on each side and one M6 nut. |
-| M6 × 1.0 × 65 hex-head bolt, 10 AF | 3 | F02 at 56 and F01 at 419, 442 | CAD assumes 10 AF × 4 high heads. Check that full threads reach through each nut. |
-| M6 × 1.0 hex-head bolt, 10 AF, **length from bench thickness** | 4 | Foot to table, 100 × 102 hole centers | For a 25 mm bench without a backer, the example below uses M6 × 45. |
-| M6 × 1.0 plain hex nut, 10 AF × 5 high | 8 | 4 mast bolts and 4 bench bolts | ISO/DIN equivalents can differ in thickness. Match the dimensions or recalculate length. |
-| Flat washer, Ø6.4 bore × Ø12 outside × 1.6 | 16 | Both sides of each of the 8 M6 bolts | Check the head/washer and chosen socket fit the actual foot recesses. |
-| M4 × 0.7 × 14 **unflanged** button socket head, ≤Ø7.6 × 2.2, 2.5 hex | 8 | F01 to fixed J1 drum, 4/side | ISO 7380-1, Ø70 bolt circle. [M4 × 14 example](https://macdonaldindustrial.com/product/m4-0-7x14mm-button-head-socket-cap-screw-a2-stainless-steel-iso-7380-full-thread/) |
-| Short M4 × 0.7 heat-set insert, ruthex **RX-M4Sx4.0**, Ø6.3 knurl × 4 long | 8 | 4 in each end of F01 | Ø5.6 × 7.4 deep printed pockets. Full-length M4 inserts exceed the depth. [ruthex GE-M4Sx04-1](https://www.ruthex.de/en/products/ruthex-gewindeeinsatz-m4s-50-stuck-rx-m4x4-0-short-messing-gewindebuchsen-fur-3d-druck) |
-| M2.5 × 0.45 × 7 **socket cap head**, ≤Ø4.5 × 2.5, 2 hex | 8 | J1 XM430 case to outside drum wall, 4/side | Four ports on a 16 × 12 rectangle. The RC seller lists the length and grade. Verify the actual head and under-head length against the callout. [Locked Up RC 1211-M2.5x7](https://www.lockeduprc.com/M25-x-7-socket-head-screws-30-black-_p_1255.html) |
-| M2 × 0.4 × 6 **socket cap head**, ≤Ø3.8 × 2, 1.5 hex | 8 | J1 faceplate to driven horn, 4/side | ISO 4762, Ø16 bolt circle. The factory M2 × 5 would reach only 0.8 into this horn. [Accu SSCF-M2-6-A2](https://accu-components.com/us/metric-cap-head-screws/3792-SSCF-M2-6-A2) |
-| M3 × 0.5 × 10 socket cap head, ≤Ø5.5 × 3, 2.5 hex | 6 | J2 saddle to J1 faceplate, 3/side | Insert from the arm side. [Accu SSCF-M3-10-A4](https://accu-components.com/us/metric-cap-head-screws/3975-SSCF-M3-10-A4) |
-| M3 × 0.5 **plain DIN 934 hex nut**, 5.5 AF × 2.4 high | 6 | Inboard face of rotating plate, 3/side | Drop into the three 5.68 AF pockets before mounting the plate. [Spaenaur 156-010ZP](https://spaenaur.com/products/156-010zp) |
-| M2.5 × 0.45 × 7 **pan head**, ≤Ø5.1 × 2.3 | 8 | Fixed J2 case to saddle, 4/case | 4.3 printed land leaves 2.7 inside the case, maximum 3.0. Check the driver's shank passes the deep access bores. [DIN 7985A, 535641](https://www.fastenersuperstore.com/products/535641/machine-screws) |
-| M2 × 0.4 × 6 **low socket head**, ≤Ø4.2 × 1.5 | 16 | J2 fork cheeks only, 4 per drive face **and** 4 per idler face | NBK SLH-M2-6 is Ø3.8 × 1.3 and uses a 1.3 hex key. 4.35 of cheek leaves 1.65 into a 2.0 maximum tap. [NBK SLH-M2-6](https://www.nbk1560.com/en-US/products/specialscrew/nedzicom/socketheadcapscrew/SLH/SLH-M2/SLH-M2-6/) |
-| M3 × 0.5 × 16 button socket head, ≤Ø5.7 × 1.75 | 8 | Removable J2 and J4 fork cheeks, 2/fork | ISO 7380-1 unflanged. Head toward motor. |
-| M3 × 0.5 **locking nut**, 5.5 AF × ≤4 high | 8 | Outboard side of the 8 fork lap bolts | Select a low-profile prevailing-torque nut. Check that full thread reaches the locking element. |
-| Flat washer, Ø3.2 bore × Ø7 outside × 0.5 | 16 | Both sides of each fork lap bolt | One under each head and nut. |
-| **2 × 10 plastic tapping screw**, head ≤Ø4.3 × 1.7 | 32 | XL330 rear cases at J3, J5, J6 and J7, 4/case | Through **3.00 mm screw-seat lands** and the 4.50 clearance entrance, the tip reaches **2.50** into the narrow pilot. Reinforced L5 has thicker rear ribs between its lands; its whole plate is not uniformly 3 mm. |
-| **2 × 7 plastic tapping screw**, head ≤Ø4.3 × 1.7 | 8 | Unchanged J6 output horn to L6, 4/arm | Through 4.2 of print, tip enters 2.8, only 0.2 below the horn's 3.0 maximum. Exact thread-compatible supply and sample fit remain to be qualified. |
-| **Factory 2 × 8 TAP**, head ≤Ø4.3 × 1.7 | 8 | J3 horn to new L3, 4/arm | Through the 5.5 mm foot, nominal reach is 2.5 mm into the 3.0 mm maximum horn depth. |
-| **Factory 2 × 6 TAP**, head ≤Ø4.3 × 1.7 | 24 | J4 driven horn and rear idler: 8/arm; J5 horn to reinforced L5: 4/arm | J4: 3.5 mm cheek gives 2.5 mm reach. L5: 4.2 mm foot gives 1.8 mm reach. Use the ROBOTIS plastic-tapping profile. |
-| **2 × 10 plastic tapping screw**, head ≤Ø4.3 × 1.7 | 8 | New L3 cradle to J4 XC330 case, 4/arm | Factory-compatible thread required; exact replacement source is unqualified. Install with the four case shims. See the elbow sequence. |
-| M2 flat shim, Ø2.2 bore × Ø5 outside × **0.3 thick** | 8 | Between J4 case and L3 cradle, one per case screw | Do not put these shims under the screw heads. One rear upper screw-head seat is recessed 0.5 mm. |
-| **2 × 10 plastic tapping screw**, head ≤Ø3.7 × 1.8 | 8 | J8 rear case to palm, 4/palm | Through 3.0 of palm and a 4.5 case entrance, tip reaches 2.5 into the narrower pilot. |
-| **2 × 6 plastic tapping screw**, shared head ≤Ø3.7 × 1.7 | 16 | J7 horn to palm, 4/hand, and J8 horn to lever, 4/hand | Use matching factory PHS TAP if the head fits. Tip enters the J7 horn 2.3, J8 horn 2.0. |
-| ROBOTIS XM430-W210-**T**, TTL | 4 | J1 and J2 each arm | The listed box includes HN12-N101, cables, M2 × 5, M2.5 × 14, tapping screws and spacers. Inventory each pack. [ROBOTIS XM430](https://robotis.us/products/dynamixel-xm430-w210-t) |
-| HN12-N101 driven horn, OEM WB M2.5 × 0.45 × 6 center screw, matched thrust washer | 4 sets | One set per XM430 | Count supplied or preinstalled parts first. The horn set lists the center screw and washer. [ROBOTIS HN12-N101](https://robotis.us/products/hn12-n101-set) |
-| HN12-I101 rear idler, plastic bearing and DC12 cap | 2 sets | J2 only, each arm | The snap-in set supports the other fork cheek. Use the separate low-head M2 × 6 screws in the table for these cheeks. [ROBOTIS HN12-I101](https://robotis.us/products/hn12-i101-set) |
-| ROBOTIS **XC330-T288-T**, stock plastic horn and factory center retainer | 2 sets | J4 each arm | 6.5–12.0 V input, recommended 11.1 V. Rear idler is separate. [ROBOTIS XC330](https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/) |
-| **FPX330-H101 4pcs Set**, SKU 903-0302-000 | 1 kit; use 2 idlers/caps | J4 rear support, one per arm | Contains 4 idlers, 4 caps and 8 BHS M2.6 × 6 TAP idler bolts, plus frame hardware. Use its matching retaining hardware and keep unused parts as spares. X430 idlers are incompatible. [ROBOTIS kit contents](https://robotis.us/products/fpx330-h101-4pcs-set) |
-| ROBOTIS **XL330-M288-T**, stock plastic horn and factory center retainer | 10 sets | J3, J5, J6, J7 and J8 each arm | Keep the horn's factory center hardware. The supplier CAD models a BTS2 M2.6 × 8 center retainer. Inventory it separately from the four perimeter taps. [ROBOTIS XL330](https://robotis.us/products/dynamixel-xl330-m288-t) |
-| X-series three-pin TTL leads and power distribution | For a serial data chain, 14 inter-servo spans, plus controller lead(s) | Seven spans per arm | The standard 180 mm JST–JST cable carries power. In each arm, three spans cross voltage domains and need wiring or separate bus branches that preserve the correct voltage at every motor. Measure cable lengths through the intended motion. [Power and TTL wiring](#power-and-ttl-wiring) |
+Dimensions are in mm. Screw lengths are measured **under the head**; Ø means diameter. Head style matters where a recess or moving part limits clearance.
 
-**Bench bolt length.** Add 8 mm of printed foot below the recess, bench and backer thicknesses, two 1.6 mm washers, 5 mm for the nut and the desired thread protrusion. For 25 mm of bench and 2 mm of protrusion this gives 43.2 mm. Choose M6 × 45 for that stack and verify clearance underneath. The two upper mast bolts have just 0.8 mm nominal protrusion with the specified washers and nuts, so check engagement before tightening.
+| Item | Quantity | Location / notes |
+| --- | ---: | --- |
+| 6061 square aluminum tube, **40 × 40 × 2 wall, 453 long** | 1 | Mast; drill using the [stand instructions](Shoulder_assembly.md#prepare-the-stand) |
+| Aluminum sleeve, **Ø10 outside × Ø6.6 bore × 36 long** | 4 | Inside the mast at each crossbolt; fit to its actual inside width |
+| M6 × 1.0 × **75** hex-head bolt, 10 mm across flats | 1 | Lower mast crossbolt |
+| M6 × 1.0 × **65** hex-head bolt, 10 mm across flats | 3 | Other mast crossbolts |
+| M6 × 1.0 bench bolts, length to suit table | 4 | Foot to table; M6 × 45 is the example for a 25 mm bench |
+| M6 hex nut, 10 mm across flats × 5 high | 8 | Four mast bolts and four bench bolts |
+| Flat washer, **Ø6.4 × Ø12 × 1.6** | 16 | Both sides of the M6 bolts |
+| M4 × 0.7 × **14**, unflanged button socket head, ≤Ø7.6 × 2.2 | 8 | Empty shoulder drums to torso, four per side |
+| Short M4 heat-set insert, **ruthex RX-M4Sx4.0**, Ø6.3 × 4 long | 8 | Blind torso pockets; install before mounting the drums |
+| M2.5 × 0.45 × **7**, socket cap head, ≤Ø4.5 × 2.5 | 8 | J1 XM430 cases to drums |
+| M2 × 0.4 × **6**, socket cap head, ≤Ø3.8 × 2 | 8 | J1 faceplates to driven horns |
+| M3 × 0.5 × **10**, socket cap head, ≤Ø5.5 × 3 | 6 | J2 saddles to J1 faceplates |
+| Plain M3 DIN 934 nut, 5.5 mm across flats × 2.4 high | 6 | Captive pockets behind the faceplates |
+| M2.5 × 0.45 × **7**, pan head, ≤Ø5.1 × 2.3 | 8 | J2 XM430 cases to saddles |
+| M2 × 0.4 × **6**, low socket head, ≤Ø4.2 × 1.5 | 16 | J2 fork horn and idler faces; four per face |
+| M3 × 0.5 × **16**, unflanged button socket head, ≤Ø5.7 × 1.75 | 8 | J2 and J4 detachable cheek laps |
+| M3 locking nut, 5.5 mm across flats × ≤4 high | 8 | Cheek lap bolts |
+| Flat washer, **Ø3.2 × Ø7 × 0.5** | 16 | Both sides of the cheek lap bolts |
 
-**Small-motor screw totals.** Both arms need **48 × 2×10 TAP** (40 XL330 case screws and 8 XC330 case screws), **8 × 2×8 TAP** (J3 horns), **8 × 2×7 TAP** (unchanged J6 horns), and **40 × 2×6 TAP** (16 J4 horn/idler, 8 reinforced L5/J5, 8 J7 palm and 8 J8 trigger screws). The 2×6 and 2×8 factory screws are listed in the XL330 kit; check actual head dimensions and inventory before buying more. [ROBOTIS XL330 kit contents](https://robotis.us/products/dynamixel-xl330-m288-t)
+For a different table thickness, add the printed foot thickness below the bolt recess, table/backer thickness, both washers, nut and thread protrusion to select the bench bolt length. Check full nut engagement before tightening.
 
-**Unresolved long tapping screws (rechecked November 24, 2026).** A manufacturer-approved exact 2×10 replacement has not been established, and the unchanged 2×7 callout also needs a thread-compatible sample. These lengths are CAD fit requirements, not verified off-the-shelf purchase links. Ask ROBOTIS or a fastener supplier to match the factory tapping thread and tip; an ordinary M2 machine screw is not interchangeable. Through a 3.0 mm rear pad, 2×8 reaches only 0.5 mm beyond the case's 4.5 mm clearance entrance, while 2×10 reaches 2.5 mm. Do not substitute 2×12, which can bottom out. Confirm the actual pilot, screw projection and retention on one unpowered assembly before ordering in bulk. [XL330 drawings](https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/#drawings) · [XC330 drawings](https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/#drawings)
+## XC330 fasteners
 
-**Tools for the preferred geometry.** L3/J3 needs a compact right-angle driver with approximately a 4 mm nose. One J5 rear-case screw on the groove-free L4 also needs a low-profile right-angle driver; an approximately 8 mm nose envelope was checked. At the reinforced L5/J5 horn, use a slender shaft no larger than 4 mm with at least 40 mm exposed length before a 25 mm handle. At the J6 case, a 4.6 mm shaft with 40 mm exposed length was checked. These are clearance envelopes, not a guarantee that every commercial tool or bit fits. Match the bit to the actual screw and test it before closing the fork.
+**Check the revised mounting stacks before ordering these screws in bulk.** The lengths below are the previous design callouts, not newly qualified replacements. The revised case screw lands include 2.3–2.4 mm sections; the J3 gaps and J4 horn/idler interference also need resolution. Use factory-compatible **plastic tapping screws**, not ordinary M2 machine screws. The exact compatible 2×10 and 2×7 supply still needs confirmation with ROBOTIS or a matching sample.
 
-**First fit.** The useful first purchase is one J1 XM430 with its factory horn, four of each J1 M4, M2.5 and M2 screw, four short inserts, and three M3 saddle bolts with three plain nuts. Add one J2 XM430/idle set and the J2 row quantities to check an entire shoulder pitch assembly. This catches horn fit, socket access, insert seating and loaded sag before duplicating both arms. Use one XL330 with the stock plastic horn to qualify the distal screws separately.
+| Previous callout | Quantity | Location |
+| --- | ---: | --- |
+| **2 × 10 TAP**, head ≤Ø4.3 × 1.7 | 40 | J3–J7 case mounts, four per motor |
+| **2 × 10 TAP**, head ≤Ø3.7 × 1.8 | 8 | J8 case mounts, four per hand |
+| **2 × 8 TAP**, head ≤Ø4.3 × 1.7 | 8 | J3 horn to L3, four per arm |
+| **2 × 7 TAP**, head ≤Ø4.3 × 1.7 | 8 | J6 horn to L6, four per arm |
+| **2 × 6 TAP**, head ≤Ø4.3 × 1.7 | 24 | J4 horn/idler faces and J5 horn to L5 |
+| **2 × 6 TAP**, head ≤Ø3.7 × 1.7 | 16 | J7 horn to palm and J8 horn to trigger |
+| M2 shim, **Ø2.2 × Ø5 × 0.3** | 8 | Between J4 case and L3 cradle, one per case screw |
+
+Keep each motor's factory horn center screw separate from its four perimeter screws. Retain the X330 rear-idler kit's matching screws and caps. Confirm actual screw projection and seating on one unpowered assembly before duplicating it. [XC330 drawings and assembly](https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/#drawings)
 
 ## Power and TTL wiring
 
-| Servo | Joints | Rated input | Rail for this station |
-|---|---|---|---|
-| XM430-W210-T | J1/J2 | 10.0–14.8 V | Regulated 11.1 V, shared with XC330 |
-| XC330-T288-T | J4 | **6.5–12.0 V**, recommended 11.1 V | Regulated 11.1 V; never exceed 12.0 V |
-| XL330-M288-T | J3/J5/J6/J7/J8 | 3.7–6.0 V, recommended 5.0 V | Separate regulated 5.0 V |
+The XM430-W210-T and XC330-T288-T can share a regulated supply. This build uses **12 V**; the XC330's **12.0 V maximum must not be exceeded**, including supply overshoot. ROBOTIS recommends 11.1 V for the XC330; the models' common rated range is **10.0–12.0 V**. [XM430 ratings](https://emanual.robotis.com/docs/en/dxl/x/xm430-w210/) · [XC330 ratings](https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/)
 
-The common XM430/XC330 rail must satisfy both motors: its permitted overlap is **10.0–12.0 V**. The XC330-T288-T is not a 5 V motor. A nominal 12 V supply must not overshoot its 12.0 V ceiling; a fully charged 3S battery is 12.6 V and needs regulation. [XC330 specifications](https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/) · [XM430 specifications](https://emanual.robotis.com/docs/en/dxl/x/xm430-w210/) · [XL330 specifications](https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/)
-
-A straight-through three-wire TTL cable joins supply pins end to end. Isolate the supply pin at J2–J3, J3–J4 and J4–J5 on each side. Use separate power-injected branches or a suitable split-supply harness, with a shared ground reference and TTL data. Check polarity and voltage at every connector before plugging in the motors. A ROBOTIS U2D2 supplies communications, not motor power; size external supplies, leads and hubs for the intended load. [U2D2 wiring and power](https://emanual.robotis.com/docs/en/parts/interface/u2d2/)
-
-This build uses a **hand-supported angle-only leader**. Keep the leader powered for encoder readings with torque disabled; it is not required to hold its pose when released or produce force feedback. At J4 verify model **1220**, its unique bus ID, baud rate, zero and encoder sign. XC330 current readings use **1 mA/count**, unlike XM430's 2.69 mA/count. Do not copy XM430 current limits or torque conversions. Disable startup torque and automatic torque-on-by-goal-update if present, and verify position continuity after power or mode changes before enabling follower motion.
+Daisy-chain the TTL servos with matching polarity, shared ground and the same baud rate. There is no separate low-voltage motor rail in this build. A [U2D2](https://emanual.robotis.com/docs/en/parts/interface/u2d2/) handles communications; provide external motor power. Keep torque disabled for this hand-supported, joint-angle leader and verify encoder direction/zero before enabling the follower.

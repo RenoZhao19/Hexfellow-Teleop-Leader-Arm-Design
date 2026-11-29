@@ -1,12 +1,10 @@
 """Export both hands' released/squeezed grip views from the handed scene."""
 import json
 from pathlib import Path
-import sys
 import numpy as np
 import cadquery as cq
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(HERE.parent/'integration'))
 from geometry import about, translation
 from build import location
 
@@ -30,5 +28,5 @@ for side, spec in scene['arms'].items():
         assert len(list(cq.Assembly.load(str(output)))) == len(rows)
         results.append(dict(path=str(output.relative_to(ROOT)), occurrences=len(rows),
                             trigger_angle_deg=angle))
-(ROOT/'Checks/Handed_grip_results.json').write_text(json.dumps(results, indent=2)+'\n')
+(HERE/'out/grip_exports.json').write_text(json.dumps(results, indent=2)+'\n')
 print(results)

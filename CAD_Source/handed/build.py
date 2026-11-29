@@ -1,11 +1,9 @@
 """Rebuild the handed assembly from Reno's unchanged left STEP masters.
 
-Run with CadQuery 2.7, NumPy and SciPy. No geometry repair or design change is
-performed. Manufacturing fit findings are deliberately not corrected here.
+Run with CadQuery 2.7, NumPy and SciPy. The source STEP surfaces are retained.
 """
 import hashlib
 import json
-import sys
 import zipfile
 from pathlib import Path
 
@@ -19,9 +17,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = HERE / 'out'
 OUT.mkdir(exist_ok=True)
-sys.path.insert(0, str(HERE.parent / 'integration'))
 from geometry import fk
-from export_assemblies import build as export_assembly
+from assembly_export import build as export_assembly
 
 
 def location(matrix):
@@ -119,7 +116,7 @@ def main():
     specs = {'Left': left_spec, 'Right': right_spec}
     transforms = {side: fk(side, spec['angles'], np.asarray(spec['points']),
                            np.asarray(spec['axes'])) for side, spec in specs.items()}
-    scene = {'parts': [], 'arms': specs, 'status': 'FIT_ISSUES_REMAIN',
+    scene = {'parts': [], 'arms': specs,
              'source_commit': data['source_commit']}
     manufacturing = []
     for row in data['parts']:
@@ -175,7 +172,7 @@ def main():
             scene['parts'].append(record)
             print(name, method, flush=True)
     (OUT / 'scene.json').write_text(json.dumps(scene, indent=2) + '\n')
-    (HERE / 'manufacturing.json').write_text(json.dumps(manufacturing, indent=2) + '\n')
+    (OUT / 'manufacturing.json').write_text(json.dumps(manufacturing, indent=2) + '\n')
     outputs = [(ROOT/'Assemblies/Bimanual_leader.step', scene['parts'])]
     for side in specs:
         outputs.append((ROOT/(side+'_arm')/'Assemblies'/(side+'_leader.step'),
@@ -184,8 +181,8 @@ def main():
     for path, rows in outputs:
         export_assembly(rows, path, path.stem)
         readback.append(verify_assembly(rows, path))
-    (ROOT/'Checks/Handed_step_results.json').write_text(json.dumps(readback, indent=2)+'\n')
-    print('Built exact handed print geometry; fit findings are NOT repaired.', flush=True)
+    (OUT/'step_readback.json').write_text(json.dumps(readback, indent=2)+'\n')
+    print('Built left and right arm files and the bimanual assembly.', flush=True)
 
 
 if __name__ == '__main__':
