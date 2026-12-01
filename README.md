@@ -41,6 +41,9 @@ Connect and configure one servo at a time so the default IDs do not conflict. As
 
 **Every servo on a chain and the teleop connection must use the same baud rate.** Scan the completed chains at 1 Mbps and confirm all 16 IDs. For this hand-supported, angle-only leader, read positions with torque disabled and calibrate each arm’s joint zeros and directions before enabling the follower.
 
+## Printer Setting
+I used P1S Bamboo Lab as my printer(PLA matte black), with Wall Loop = 5, Top shell Layer = 5, Bottom Shell Layer = 5, Sparse infill density = 35%, Sparse infill patter = Gyroid, used Tree support with threshold 30 degree.
+
 ## Repository folders
 
 | Folder | Contents |
