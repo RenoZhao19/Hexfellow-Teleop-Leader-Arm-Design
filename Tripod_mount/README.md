@@ -37,15 +37,6 @@ Print upright with the underside on the bed; no supports are needed. Use 5 walls
 4. Insert the torso with the arms facing away from the knob, so that one tripod leg points forward under the arms.
 5. Fit the M6 × 65 crossbolt through the torso and the plug.
 
-## Revision history
-
-- **v2 (2026-12-07):** the first print cracked on the outer face of the screw tab, where it hangs from the flange: tightening the screw bends the tab inward. Changes:
-  - **Screw-side wall:** 3 mm thicker. The flange and the tab grew together, with no parting step between them.
-  - **Screw wall:** 3 → 5 mm.
-  - **Centre hole:** R3 fillet at the inside corner where it steps in.
-  - **Footprint:** the base is now 59 mm on that axis and sticks out 3 mm behind the torso. See [Images/Screw_side_revision.png](Images/Screw_side_revision.png).
-- **v1 (2026-12-06):** first print.
-
 ## Rebuilding
 
 ```bash
@@ -54,5 +45,3 @@ cd CAD_Source
 python torso_tripod_adapter.py ../STL
 python make_test_pieces.py ../STL/Test_pieces
 ```
-
-Design: Zihe Liu
